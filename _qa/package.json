@@ -1,0 +1,9 @@
+{
+  "name": "melkendorf-html-qa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "html-validate": "11.27.0"
+  }
+}
