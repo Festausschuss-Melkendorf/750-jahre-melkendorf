@@ -802,6 +802,7 @@ window.melkendorfTurnstileExpired = function() {
 };
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="/archive/transport.js"></script>
 <script>(() => {
 'use strict';
 const form = document.getElementById('archiveForm');
@@ -824,10 +825,38 @@ const downloadLink = document.getElementById('downloadBundle');
 const successPanel = document.getElementById('directSuccess');
 const manualButton = document.getElementById('manualArchive');
 let manualOnce = false;
+let busy = false, locked = false, attempt = null, lastToken = '';
+let activeUpload = null;
+const progress = document.createElement('progress');
+progress.max=100; progress.hidden=true; progress.setAttribute('aria-label','Übertragungsfortschritt');
+const cancelUpload = document.createElement('button');
+cancelUpload.type='button'; cancelUpload.className='btn btn-secondary'; cancelUpload.hidden=true;
+cancelUpload.textContent='Übertragung abbrechen';
+cancelUpload.addEventListener('click',()=>activeUpload?.abort());
+const result = document.createElement('div');
+result.className='archive-ready'; result.hidden=true; result.tabIndex=-1;
+status.parentElement.insertAdjacentElement('afterend',result);
+status.before(progress,cancelUpload);
+function lockResult(id, confirmed) {
+  locked=true; ready.hidden=true; result.replaceChildren(); result.hidden=false;
+  const heading=document.createElement('h3');
+  heading.textContent=confirmed?'Vielen Dank, Ihr Beitrag ist angekommen.':'Ausgang unklar – bitte nicht erneut senden';
+  const reference=document.createElement('p'); reference.textContent='Ihre Einreichungsnummer: '+id;
+  const hint=document.createElement('p');
+  hint.textContent=confirmed?'Bitte notieren Sie die Nummer. Für einen weiteren Beitrag können Sie die Seite neu laden.':'Ihr Beitrag könnte gespeichert worden sein. Bitte notieren Sie die Nummer und klären Sie den Eingang mit dem Festausschuss, bevor Sie erneut senden.';
+  result.append(heading,reference,hint);
+  if (!confirmed) {
+    const link=document.createElement('a'); link.className='btn btn-secondary';
+    link.href='mailto:info@melkendorf-feiert.de?subject='+encodeURIComponent('Dorfarchiv '+id)+'&body='+encodeURIComponent('Einreichungsnummer: '+id+'\nBitte prüfen Sie, ob mein Beitrag angekommen ist.');
+    link.textContent='E-Mail an den Festausschuss'; result.append(link);
+  }
+  result.focus();
+}
 const securityBox = document.getElementById('archiveSecurity');
 const largeUploadNotice = document.getElementById('largeUploadNotice');
 const MAX_DIRECT_BYTES = 38 * 1024 * 1024;
 function updateUploadMode() {
+  if (busy || locked) return;
   const fileSize = [...document.getElementById('files').files].reduce((sum, f) => sum + f.size, 0);
   const tooLarge = fileSize >= MAX_DIRECT_BYTES;
   const directButton = document.getElementById('createArchiveBundle');
@@ -841,6 +870,7 @@ function updateUploadMode() {
 }
 const UPLOAD_ENDPOINT = 'https://melkendorf-dorfarchiv-upload.crimson-art-bc11.workers.dev/api/upload';
 manualButton.addEventListener('click', () => {
+  if (busy || locked) return;
   manualOnce = true;
   form.requestSubmit();
 });
@@ -857,7 +887,6 @@ filesInput.addEventListener('change', updateUploadMode);
 describeFiles();
 updateUploadMode();
 let currentObjectUrl = null;
-let busy = false;
 const MAX_TOTAL_BYTES = 1.5 * 1024 * 1024 * 1024; // conservative browser limit; ZIP32 below 4GB
 
 unknown.addEventListener('change', () => {
@@ -982,8 +1011,10 @@ function refId() {
   const code = [...rand].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
   return `MEL-${stamp}-${code}`;
 }
-function invalidateBundle() {
-  if (busy || (ready.hidden && successPanel.hidden)) return;
+function invalidateBundle(event) {
+  if (busy || locked || event.target.closest('#archiveTurnstile')) return;
+  attempt=null;
+  if (ready.hidden && successPanel.hidden) return;
   ready.hidden = true;
   successPanel.hidden = true;
   if (currentObjectUrl) {URL.revokeObjectURL(currentObjectUrl);currentObjectUrl=null;}
@@ -994,7 +1025,7 @@ form.addEventListener('change',invalidateBundle);
 window.addEventListener('beforeunload',()=>{if(currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);});
 form.addEventListener('submit',async event => {
   event.preventDefault();
-  if (busy) return;
+  if (busy || locked) return;
   const manualMode = manualOnce;
   manualOnce = false;
   ready.hidden = true;
@@ -1010,16 +1041,19 @@ form.addEventListener('submit',async event => {
   if (totalBytes>MAX_TOTAL_BYTES) {status.textContent='Diese Sammlung ist für die Verarbeitung im Browser zu groß (über 1,5 GB). Bitte wähle zunächst weniger Dateien.';return;}
   if (files.some(f=>f.size >= 0xFFFFFFFF)) {status.textContent='Eine Datei ist zu groß für dieses ZIP-Format.';return;}
   const directMode = !manualMode && totalBytes < MAX_DIRECT_BYTES;
-  const challengeToken = directMode ? (window.turnstile?.getResponse?.() || '') : '';
-  if (directMode && !challengeToken) {
+  const initialToken = directMode ? (window.turnstile?.getResponse?.() || '') : '';
+  if (directMode && (!initialToken || initialToken===lastToken)) {
     status.textContent='Bitte schließe zuerst die Sicherheitsprüfung ab.';
     document.getElementById('archiveTurnstile').scrollIntoView({behavior:'smooth',block:'center'});
     return;
   }
   busy=true;button.disabled=true;manualButton.disabled=true;button.textContent=directMode?'Beitrag wird vorbereitet …':'ZIP-Datei wird vorbereitet …';
+  const controls=[...form.querySelectorAll('input,select,textarea')].filter(el=>!el.closest('#archiveTurnstile')&&!el.disabled);
+  controls.forEach(el=>el.disabled=true);
+  let started=false;
   try {
-    const id=refId();
-    const now = new Date();
+    attempt ||= {id:refId(),now:new Date()};
+    const {id,now}=attempt;
     const mapped = dedupeNames(files);
     const val=id=>document.getElementById(id)?.value.trim()||'';
     const rec={
@@ -1088,45 +1122,43 @@ form.addEventListener('submit',async event => {
     if (!directMode || bundle.size > MAX_DIRECT_BYTES) {
       showManual('Dein Beitrag ist vorbereitet. Bitte lade die ZIP-Datei herunter und anschließend bei IONOS hoch.');
     } else {
-      status.textContent='Dein Beitrag wird direkt zu HiDrive übertragen. Bitte diese Seite offen lassen …';
-      button.textContent='Beitrag wird hochgeladen …';
-      let errorReason='Der direkte Upload konnte nicht bestätigt werden. Bitte versuche es erneut.';
-      const aborter = new AbortController();
-      const timer = setTimeout(() => aborter.abort(), 180000);
-      try {
-        const response = await fetch(UPLOAD_ENDPOINT, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/zip',
-            'X-Archive-ID': id,
-            'X-Turnstile-Token': challengeToken
-          },
-          body: bundle,
-          mode: 'cors',
-          cache: 'no-store',
-          signal: aborter.signal
-        });
-        const reply = await response.json().catch(() => ({}));
-        if (response.status === 201 && reply.ok === true && reply.reference === id) {
-          successPanel.hidden=false;
-          
-          status.textContent='Erfolgreich übermittelt! HiDrive hat deinen Beitrag angenommen.';
-          successPanel.scrollIntoView({behavior:'smooth',block:'center'});
-          return;
-        }
-        if (typeof reply.error === 'string') errorReason=reply.error + ' Bitte versuche es erneut.';
-      } catch (_) {
-        errorReason='Die Verbindung wurde unterbrochen oder der Upload konnte nicht bestätigt werden. Bitte versuche es erneut.';
-      } finally {
-        clearTimeout(timer);
-        try { window.turnstile?.reset?.(); } catch (_) {}
+      const challengeToken=window.turnstile?.getResponse?.() || '';
+      if (!challengeToken || challengeToken===lastToken) {
+        status.textContent='Bitte erneuern Sie die Sicherheitsprüfung. Ihre Angaben und Dateien bleiben erhalten.';
+        return;
       }
-      status.textContent=errorReason;
+      if (!window.DATransport?.send) {
+        status.textContent='Die Upload-Steuerung konnte nicht geladen werden. Bitte laden Sie die Seite neu.';
+        return;
+      }
+      lastToken=challengeToken; activeUpload=new AbortController(); started=true;
+      progress.hidden=false; progress.value=0; cancelUpload.hidden=false;
+      status.textContent='Übertragung läuft. Bitte lassen Sie die Seite geöffnet.';
+      button.textContent='Beitrag wird hochgeladen …';
+      const outcome=await window.DATransport.send({endpoint:UPLOAD_ENDPOINT,id,token:challengeToken,blob:bundle,signal:activeUpload.signal,
+        onProgress:f=>{if(f===null)progress.removeAttribute('value');else progress.value=Math.min(100,Math.round(f*100));},
+        onPhase:()=>{progress.value=100;status.textContent='Übertragung abgeschlossen. Wir warten auf die Bestätigung des Speichers.';}
+      });
+      try { window.turnstile?.reset?.(); } catch (_) {}
+      if (outcome.kind==='confirmed') {
+        status.textContent='Ihr Beitrag ist angekommen.'; lockResult(id,true);
+      } else if (outcome.kind==='rejected' || outcome.kind==='local') {
+        status.textContent=outcome.kind==='local'?'Der Upload wurde nicht gestartet. Bitte prüfen Sie Ihre Verbindung und erneuern Sie die Sicherheitsprüfung.':outcome.status===403?'Die Sicherheitsprüfung wurde abgelehnt. Bitte erneuern Sie sie und versuchen Sie es erneut.':outcome.status===503?'Die direkte Einreichung ist derzeit nicht freigeschaltet. Bitte versuchen Sie es später erneut.':'Die Einreichungsnummer wurde nicht akzeptiert. Bitte versuchen Sie es erneut.';
+        if (outcome.status===400) attempt=null;
+      } else {
+        status.textContent='Wir wissen nicht sicher, ob Ihr Beitrag angekommen ist.'; lockResult(id,false);
+      }
     }
-  } catch (err) {
-    status.textContent='Die Datei konnte nicht vorbereitet werden. Bitte versuche es erneut oder wähle weniger Fotos aus.';
-    console.error('Dorfarchiv-Paket konnte nicht erstellt werden',err);
-  } finally {busy=false;button.disabled=false;manualButton.disabled=false;button.textContent='Beitrag direkt einreichen ↑';}
+  } catch (_) {
+    if (started && attempt) {
+      status.textContent='Wir wissen nicht sicher, ob Ihr Beitrag angekommen ist.'; lockResult(attempt.id,false);
+      try { window.turnstile?.reset?.(); } catch (_) {}
+    } else status.textContent='Die Datei konnte nicht vorbereitet werden. Bitte versuchen Sie es mit weniger Dateien erneut.';
+  } finally {
+    activeUpload=null; progress.hidden=true; cancelUpload.hidden=true; busy=false;
+    if (!locked) controls.forEach(el=>el.disabled=false);
+    button.disabled=locked; manualButton.disabled=locked; button.textContent='Beitrag direkt einreichen ↑';
+  }
 });
 })();</script><script src="/site-updates.js" defer></script>
 <script src="/assistant/assistant.js" defer></script>
