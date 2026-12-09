@@ -1,0 +1,304 @@
+{
+  "baseCommit": "7284066563e52b22eb5c14c981f75efa1d090c10",
+  "version": "11.27.0",
+  "configHash": "e9b25fa8a332aaf9ac185914a6ec05ecaadba446db831b466ac4a123ec697ccf",
+  "lockHash": "39953924fe5e5316c62c230cd7610aa39ebbafcaa548ee9b82c51024413245c9",
+  "files": [
+    "datenschutz.html",
+    "dorfarchiv.html",
+    "impressum.html",
+    "index.html"
+  ],
+  "findings": [
+    {
+      "key": "8d5221344bfdb1a13aef0ecce7ea0800da5854e390fbab46676288bccf77071a",
+      "file": "dorfarchiv.html",
+      "rule": "aria-label-misuse",
+      "severity": 2,
+      "selector": "#einreichen > p:nth-child(3)",
+      "line": 593,
+      "column": 46,
+      "message": "\"aria-label\" cannot be used on this element"
+    },
+    {
+      "key": "9118b5067dcdd4a68d36c253eb7af9a86b9ff335b6f6603e3913efa38c3b13de",
+      "file": "dorfarchiv.html",
+      "rule": "form-dup-name",
+      "severity": 2,
+      "selector": "#t2",
+      "line": 618,
+      "column": 42,
+      "message": "Duplicate form control name \"thema\""
+    },
+    {
+      "key": "cf9b1e6cc115fcfc3369261600489cacbbbb00cffd0efaa021a721eb52ff7aee",
+      "file": "dorfarchiv.html",
+      "rule": "form-dup-name",
+      "severity": 2,
+      "selector": "#t3",
+      "line": 619,
+      "column": 42,
+      "message": "Duplicate form control name \"thema\""
+    },
+    {
+      "key": "6ffaa160526ffd0d5da0244c54ea6a8fb74d3708e11934204301f9f94fb74556",
+      "file": "dorfarchiv.html",
+      "rule": "form-dup-name",
+      "severity": 2,
+      "selector": "#t4",
+      "line": 620,
+      "column": 42,
+      "message": "Duplicate form control name \"thema\""
+    },
+    {
+      "key": "aa8230723c5a970177b4a3417d58115f9822ec020185d8c14b6589611ab77754",
+      "file": "dorfarchiv.html",
+      "rule": "form-dup-name",
+      "severity": 2,
+      "selector": "#t5",
+      "line": 621,
+      "column": 42,
+      "message": "Duplicate form control name \"thema\""
+    },
+    {
+      "key": "637ab0c03bb37818ab722a3f1d64371b7d6ec3cf8fb909535075898776616117",
+      "file": "dorfarchiv.html",
+      "rule": "form-dup-name",
+      "severity": 2,
+      "selector": "#t6",
+      "line": 622,
+      "column": 42,
+      "message": "Duplicate form control name \"thema\""
+    },
+    {
+      "key": "61d2f8a06fdc9cfc9365d3dedf5da395aeec294918e221aec6ccdc54a2802231",
+      "file": "dorfarchiv.html",
+      "rule": "form-dup-name",
+      "severity": 2,
+      "selector": "#t7",
+      "line": 623,
+      "column": 42,
+      "message": "Duplicate form control name \"thema\""
+    },
+    {
+      "key": "061f3668441d0395b2dfb1a900f8823b561d47a5f32df165be725e8726c107be",
+      "file": "dorfarchiv.html",
+      "rule": "form-dup-name",
+      "severity": 2,
+      "selector": "#t8",
+      "line": 624,
+      "column": 42,
+      "message": "Duplicate form control name \"thema\""
+    },
+    {
+      "key": "179dc10e3b502dfac0493d148c680fa6bcc2a654439f2f88eaf81753f217156f",
+      "file": "dorfarchiv.html",
+      "rule": "form-dup-name",
+      "severity": 2,
+      "selector": "#t9",
+      "line": 625,
+      "column": 42,
+      "message": "Duplicate form control name \"thema\""
+    },
+    {
+      "key": "45a0aab732ae73666192359573cb4a41bacbcd55e67a0106733588dff47c6181",
+      "file": "dorfarchiv.html",
+      "rule": "form-dup-name",
+      "severity": 2,
+      "selector": "#t10",
+      "line": 626,
+      "column": 43,
+      "message": "Duplicate form control name \"thema\""
+    },
+    {
+      "key": "ab6a92c179c9a49c9ffa2d75abdadf72ef1cd16035aee1031f166be2c91694f6",
+      "file": "dorfarchiv.html",
+      "rule": "form-dup-name",
+      "severity": 2,
+      "selector": "#t11",
+      "line": 627,
+      "column": 43,
+      "message": "Duplicate form control name \"thema\""
+    },
+    {
+      "key": "74e8c506dedea809f41d50187f8a337e7350d73701030474be53efd066fd74fa",
+      "file": "dorfarchiv.html",
+      "rule": "attribute-empty-style",
+      "severity": 2,
+      "selector": "#archiveReady",
+      "line": 730,
+      "column": 34,
+      "message": "Attribute \"hidden\" should omit value"
+    },
+    {
+      "key": "bd489edd3b7697997fe252835eefc86ada45b72ca3b0f001cc0898094fb900c7",
+      "file": "dorfarchiv.html",
+      "rule": "attribute-empty-style",
+      "severity": 2,
+      "selector": "#downloadBundle",
+      "line": 741,
+      "column": 30,
+      "message": "Attribute \"download\" should omit value"
+    },
+    {
+      "key": "d811e6628340faaf77e63fe3259a5988832af8d14f6597edad14c66a42fcc87f",
+      "file": "index.html",
+      "rule": "no-raw-characters",
+      "severity": 2,
+      "selector": "html > head > title",
+      "line": 8,
+      "column": 53,
+      "message": "Raw \"&\" must be encoded as \"&amp;\""
+    },
+    {
+      "key": "ab0e32d86da20d35592908243e513df9294b7289293c272431e5bce7e8ab78f3",
+      "file": "index.html",
+      "rule": "no-implicit-button-type",
+      "severity": 2,
+      "selector": "html > body > header > div > button",
+      "line": 827,
+      "column": 2,
+      "message": "<button> is missing recommended \"type\" attribute"
+    },
+    {
+      "key": "32ce9f5341a63d105150a5a8f69bb01133190fa1ee927d36b8b639738c1d0d75",
+      "file": "index.html",
+      "rule": "aria-label-misuse",
+      "severity": 2,
+      "selector": "#start > div:nth-child(2) > div > div:nth-child(5)",
+      "line": 850,
+      "column": 6,
+      "message": "\"aria-label\" cannot be used on this element"
+    },
+    {
+      "key": "8608743b4d8b56795894d441aa84b87415102119eb0e4bbe033520a561dedf8a",
+      "file": "index.html",
+      "rule": "aria-label-misuse",
+      "severity": 2,
+      "selector": "#dorfarchiv > div > div:nth-child(1)",
+      "line": 901,
+      "column": 6,
+      "message": "\"aria-label\" cannot be used on this element"
+    },
+    {
+      "key": "2e74a349e7bd9374226486df2f3682e135c7fc7e6271ca8b466b3e5887fbe881",
+      "file": "index.html",
+      "rule": "hidden-focusable",
+      "severity": 2,
+      "selector": "#travel-map-close",
+      "line": 942,
+      "column": 2,
+      "message": "aria-hidden cannot be used on focusable elements (hidden by ancestor element)"
+    },
+    {
+      "key": "e3cff3c85fc548685c0cfd5847b095249aa4345a3c2d66e52df77cce9c578e8a",
+      "file": "index.html",
+      "rule": "hidden-focusable",
+      "severity": 2,
+      "selector": "#travel-map-panel > div:nth-child(1) > div:nth-child(2) > a",
+      "line": 943,
+      "column": 2,
+      "message": "aria-hidden cannot be used on focusable elements (hidden by ancestor element)"
+    },
+    {
+      "key": "535c2f6f6b3813786d37f121ea23ffdc941e66b5e51966a9524baa9a00d16237",
+      "file": "index.html",
+      "rule": "hidden-focusable",
+      "severity": 2,
+      "selector": "#travel-map-panel > div:nth-child(2) > div:nth-child(1) > div > div > div > p > a",
+      "line": 958,
+      "column": 52,
+      "message": "aria-hidden cannot be used on focusable elements (hidden by ancestor element)"
+    },
+    {
+      "key": "2e412bf679439946e9d1ac18595dd7841b17f33ef9f5aa43e7041839504b0619",
+      "file": "index.html",
+      "rule": "hidden-focusable",
+      "severity": 2,
+      "selector": "#map-consent-load",
+      "line": 961,
+      "column": 2,
+      "message": "aria-hidden cannot be used on focusable elements (hidden by ancestor element)"
+    },
+    {
+      "key": "fa25940be8f5b5a400d03bc309346b130010782c06b1dd96f12c109a1fd856f5",
+      "file": "index.html",
+      "rule": "hidden-focusable",
+      "severity": 2,
+      "selector": "#travel-map-panel > div:nth-child(2) > div:nth-child(1) > div > div > div > div:nth-child(4) > a",
+      "line": 962,
+      "column": 2,
+      "message": "aria-hidden cannot be used on focusable elements (hidden by ancestor element)"
+    },
+    {
+      "key": "55f3ee3375736c39f721b220dd5f29cd52968026dd6a3eb210118cd9c12a23ad",
+      "file": "index.html",
+      "rule": "aria-label-misuse",
+      "severity": 2,
+      "selector": "#vereine > div > div:nth-child(2) > article:nth-child(1) > div:nth-child(4)",
+      "line": 1030,
+      "column": 6,
+      "message": "\"aria-label\" cannot be used on this element"
+    },
+    {
+      "key": "82b19ab469264e1e2cfa585a4e7205f94784dad11eae35a1dd2747e9f7abfa24",
+      "file": "index.html",
+      "rule": "aria-label-misuse",
+      "severity": 2,
+      "selector": "#vereine > div > div:nth-child(2) > article:nth-child(2) > div:nth-child(4)",
+      "line": 1047,
+      "column": 6,
+      "message": "\"aria-label\" cannot be used on this element"
+    },
+    {
+      "key": "afa5e33b3b31a3cf1634f8743ee0a4d5692a9867cbca3ee3a9e736d84ae88dad",
+      "file": "index.html",
+      "rule": "aria-label-misuse",
+      "severity": 2,
+      "selector": "#vereine > div > div:nth-child(2) > article:nth-child(3) > div:nth-child(4)",
+      "line": 1053,
+      "column": 6,
+      "message": "\"aria-label\" cannot be used on this element"
+    },
+    {
+      "key": "405a0f6e0b672f5bc333d7e077ad7a9b322850c1051b0e67218e0f0894e36f18",
+      "file": "index.html",
+      "rule": "aria-label-misuse",
+      "severity": 2,
+      "selector": "#vereine > div > div:nth-child(2) > article:nth-child(4) > div:nth-child(4)",
+      "line": 1059,
+      "column": 6,
+      "message": "\"aria-label\" cannot be used on this element"
+    },
+    {
+      "key": "f01ce61fab360a3e7eb68188921bc36cfd4dacd674a4a72d5a13bc284e642f93",
+      "file": "index.html",
+      "rule": "aria-label-misuse",
+      "severity": 2,
+      "selector": "#vereine > div > div:nth-child(2) > article:nth-child(5) > div:nth-child(4)",
+      "line": 1065,
+      "column": 6,
+      "message": "\"aria-label\" cannot be used on this element"
+    },
+    {
+      "key": "18e370ad9f8066f26b3721702ed7a885590589b93e024176755248f6ef965192",
+      "file": "index.html",
+      "rule": "aria-label-misuse",
+      "severity": 2,
+      "selector": "#vereine > div > div:nth-child(2) > article:nth-child(6) > div:nth-child(4)",
+      "line": 1071,
+      "column": 6,
+      "message": "\"aria-label\" cannot be used on this element"
+    },
+    {
+      "key": "848c07156948247c449a567b8b5a7b24d60e7b733a8a52acb7836a9683f76a2b",
+      "file": "index.html",
+      "rule": "attribute-empty-style",
+      "severity": 2,
+      "selector": "#companyField",
+      "line": 1113,
+      "column": 44,
+      "message": "Attribute \"hidden\" should omit value"
+    }
+  ]
+}
