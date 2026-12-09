@@ -13,3 +13,7 @@
 .mf-launcher:focus-visible,.mf-panel button:focus-visible,.mf-panel input:focus-visible,.mf-panel a:focus-visible{outline:3px solid #806400;outline-offset:3px}
 @media(max-width:600px){.mf-panel{inset:8px;width:auto;max-height:calc(100dvh - 16px);border-radius:12px}.mf-launcher{right:12px;bottom:12px}}
 @media(prefers-reduced-motion:reduce){.mf-launcher,.mf-panel{transition:none!important;animation:none!important}}
+
+/* Keep the FAQ launcher out of the way until the existing news notice is dismissed. */
+#melkendorf-site-update ~ .mf-launcher{visibility:hidden}
+body:has(> #melkendorf-site-update) > .mf-launcher{visibility:hidden}
