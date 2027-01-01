@@ -6,8 +6,8 @@ window.MLK_CONFIG=Object.freeze({
  archiveEnabled:false,
  archiveEndpoint:'https://melkendorf-dorfarchiv-upload.crimson-art-bc11.workers.dev/api/upload',
  archiveSitekey:'0x4AAAAAAFX2TPP4qQjRH3lg',
- contactEnabled:false,
- contactTurnstileEnabled:false,
+ contactEnabled:true,
+ contactTurnstileEnabled:true,
  contactSitekey:'0x4AAAAAAHM3fPmi5kST2g2k',
  legalDate:'2027-01-01'
 });
