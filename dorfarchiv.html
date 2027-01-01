@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com 'sha256-wVDVAIxAcCvjYZMLpatRkrF1kc0l5MXcb9WFV0NU8OE=' 'sha256-spMaPHCJjTWB5zlACcIufZ5ynMDIYjec/LpveZE54Ek=' 'sha256-MkhcJH21XsprOtSAjhaR6Q4znf/F9VWu5CKneQJfwTQ=' 'sha256-5b9WR37h5TLYrX5jfWyhQVtnE+eaiolL5w9BQTdObjY=' 'sha256-YXoEoIhXAqNDWIB/A/ocmHvU5+xURN78a4JPB+516fI=' 'sha256-TFpk9XJURKSvO6+pi3xfaaiYzf81T6/FBl88HxERMTg=' 'sha256-OEXb375XhZGjjUiTuY9kPwTWrIF+LgKLSREtbYbKwYI=' 'sha256-QQmHEMY4f1atsIG/ExKgsh5WPlspJB1x93Aja7mbafA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://melkendorf-dorfarchiv-upload.crimson-art-bc11.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com 'sha256-lMSiUEh5S8fVVjCIIyzdUd481YtILsuJVQLd1WweNA0=' 'sha256-spMaPHCJjTWB5zlACcIufZ5ynMDIYjec/LpveZE54Ek=' 'sha256-MkhcJH21XsprOtSAjhaR6Q4znf/F9VWu5CKneQJfwTQ=' 'sha256-5b9WR37h5TLYrX5jfWyhQVtnE+eaiolL5w9BQTdObjY=' 'sha256-YXoEoIhXAqNDWIB/A/ocmHvU5+xURN78a4JPB+516fI=' 'sha256-TFpk9XJURKSvO6+pi3xfaaiYzf81T6/FBl88HxERMTg=' 'sha256-OEXb375XhZGjjUiTuY9kPwTWrIF+LgKLSREtbYbKwYI=' 'sha256-QQmHEMY4f1atsIG/ExKgsh5WPlspJB1x93Aja7mbafA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src https://melkendorf-dorfarchiv-upload.crimson-art-bc11.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'none'; object-src 'none'">
 
 <title>Dorfarchiv | 750 Jahre Melkendorf</title>
 <meta name="description" content="Digitales Dorfarchiv zum Jubiläum 750 Jahre Melkendorf: historische Fotos, Dokumente und Erinnerungen.">
@@ -273,7 +273,7 @@ dialog::-webkit-scrollbar,dialog *::-webkit-scrollbar,.mlk-options::-webkit-scro
 .site-header .main-nav .mlk-menu{position:static!important;width:100%!important;max-width:none!important;box-shadow:none;margin:0 0 4px;box-sizing:border-box}
 .site-header .main-nav .mlk-menu a,.site-header .main-nav .mlk-menu span{white-space:normal}
 @media(min-width:550px){.site-header .main-nav .mlk-menu.mlk-club-menu a,.site-header .main-nav .mlk-menu.mlk-calendar-menu a{white-space:nowrap}}
-</style><script src="assets/da-transport.js" defer></script><link rel="canonical" href="https://750-jahre-melkendorf.de/dorfarchiv.html"><link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="assets/rc1.css"><script src="assets/rc1-config.js?v=6"></script><link rel="stylesheet" href="assets/rc2.css?v=3"><link rel="stylesheet" href="assets/rc3.css?v=5"></head>
+</style><script src="assets/da-transport.js" defer></script><link rel="canonical" href="https://750-jahre-melkendorf.de/dorfarchiv.html"><link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="assets/rc1.css"><script src="assets/rc1-config.js?v=6"></script><link rel="stylesheet" href="assets/rc2.css?v=3"><link rel="stylesheet" href="assets/rc3.css?v=6.1"></head>
 <body data-rc1-subpage="true">
 <a class="skip" href="#top">Zum Inhalt springen</a>
 
@@ -522,9 +522,41 @@ function planParts(){
   return {parts,tooBig};
 }
 for(const [b,i] of [['bGal','fGal'],['bCam','fCam'],['bDoc','fDoc']]){
-  $(b).addEventListener('click',()=>$(i).click());
+  $(b).addEventListener('click',()=>b==='bCam' && matchMedia('(hover: hover) and (pointer: fine)').matches && navigator.mediaDevices?.getUserMedia ? openDesktopCamera() : $(i).click());
   $(i).addEventListener('change',e=>{addFiles([...e.target.files]);e.target.value=''});
 }
+const camDialog=document.createElement('dialog');
+camDialog.className='mlk-camera';camDialog.setAttribute('aria-labelledby','mlk-camera-title');
+camDialog.innerHTML='<header><h2 id="mlk-camera-title">Foto aufnehmen</h2><button class="btn btn-2" type="button" data-camera-close aria-label="Kamera schließen">×</button></header><div class="mlk-camera-body"><p data-camera-status role="status">Bitte erlauben Sie den Kamerazugriff.</p><video autoplay muted playsinline hidden></video><div class="mlk-camera-actions"><button class="btn" type="button" data-camera-shot disabled>Foto aufnehmen</button><button class="btn btn-2" type="button" data-camera-file>Foto auswählen</button></div></div>';
+document.body.append(camDialog);
+const camVideo=camDialog.querySelector('video'),camStatus=camDialog.querySelector('[data-camera-status]'),camShot=camDialog.querySelector('[data-camera-shot]');
+let camStream=null,camSession=0;
+function stopCamera(){camSession++;camStream?.getTracks().forEach(t=>t.stop());camStream=null;camVideo.srcObject=null;camVideo.hidden=true;camShot.disabled=true;}
+function closeCamera(){stopCamera();if(camDialog.open)camDialog.close();}
+async function openDesktopCamera(){
+  if(camDialog.open)return;
+  stopCamera();const session=camSession;
+  camStatus.textContent='Bitte erlauben Sie den Kamerazugriff.';camDialog.showModal();
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});
+    if(session!==camSession||!camDialog.open){stream.getTracks().forEach(t=>t.stop());return;}
+    camStream=stream;camVideo.srcObject=stream;camVideo.hidden=false;await camVideo.play();
+    if(session!==camSession||!camDialog.open)return;
+    camStatus.textContent='Die Kamera ist bereit.';camShot.disabled=false;
+  }catch(e){if(session===camSession&&camDialog.open){stopCamera();camStatus.textContent='Keine Kamera verfügbar oder Zugriff nicht erlaubt. Sie können stattdessen ein Foto auswählen.';}}
+}
+camDialog.querySelector('[data-camera-close]').addEventListener('click',closeCamera);
+camDialog.querySelector('[data-camera-file]').addEventListener('click',()=>{closeCamera();$('fCam').click();});
+camDialog.addEventListener('close',()=>{stopCamera();$('bCam').focus();});
+camDialog.addEventListener('cancel',stopCamera);
+window.addEventListener('pagehide',closeCamera);
+camShot.addEventListener('click',()=>{
+  if(!camStream||!camVideo.videoWidth)return;
+  const canvas=document.createElement('canvas');canvas.width=camVideo.videoWidth;canvas.height=camVideo.videoHeight;
+  const ctx=canvas.getContext('2d');if(!ctx)return;
+  ctx.drawImage(camVideo,0,0);const session=camSession;camShot.disabled=true;
+  canvas.toBlob(blob=>{if(session!==camSession||!camDialog.open)return;if(blob){addFiles([new File([blob],'Foto-'+Date.now()+'.jpg',{type:'image/jpeg'})]);closeCamera();}else{camStatus.textContent='Das Foto konnte nicht aufgenommen werden. Bitte erneut versuchen.';camShot.disabled=false;}},'image/jpeg',.9);
+});
 /* ---------- Weitere Angaben ---------- */
 $('periodUnknown').addEventListener('change',()=>{const p=$('period');p.disabled=$('periodUnknown').checked;if(p.disabled)p.value=''});
 /* ---------- Fehleranzeige ---------- */
