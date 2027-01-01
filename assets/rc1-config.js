@@ -8,6 +8,6 @@ window.MLK_CONFIG=Object.freeze({
  archiveSitekey:'0x4AAAAAAFX2TPP4qQjRH3lg',
  contactEnabled:false,
  contactTurnstileEnabled:false,
- contactSitekey:'',
+ contactSitekey:'0x4AAAAAAHM3fPmi5kST2g2k',
  legalDate:'2027-01-01'
 });
