@@ -103,15 +103,14 @@ a:is(.footer-app-icon,.footer-social-link,.club-social-link):is(:hover,:focus-vi
 .countdown>div>strong,.countdown>div>span{display:block!important;box-sizing:border-box;width:100%;min-width:0;margin:0!important;padding:0!important;line-height:1.12;text-align:center!important}
 .countdown>div>span{font-size:clamp(.56rem,1.1vw,.72rem);letter-spacing:.075em;white-space:nowrap;line-height:1.15}
 @media(max-width:430px){.countdown>div{padding-inline:1px!important}.countdown>div>span{font-size:clamp(.53rem,2.4vw,.66rem);letter-spacing:.035em}}
-@media(min-width:768px){
-  /* The complete new figure (both photos, divider, labels and caption) is one composited layer.
-     Keep the old figure entirely visible until the incoming figure is opaque. */
-  #damals-heute .dh-slide.is-leaving{opacity:1!important;z-index:1!important;animation:none!important}
-  #damals-heute .dh-slide.is-entering{z-index:2!important;animation:mlk-p2-crossfade 1.2s ease-in-out both!important;will-change:opacity}
-  #damals-heute .dh-slide .dh-photos{animation:none!important;transition:none!important;will-change:auto!important;transform:none!important;backface-visibility:visible}
-  #damals-heute .dh-slide .dh-photos img{animation:none!important;transition:none!important;will-change:auto!important}
+/* V6.0-P3: match the approved mobile reference at every width.
+   Caption switches immediately; the two photos, labels and diagonal divider
+   fade as one layer over the previous, fully opaque pair. */
+@media(prefers-reduced-motion:no-preference){
+  #damals-heute .dh-slide.is-entering .dh-photos{animation:e6-photo-in .8s ease-in-out both!important}
+  #damals-heute .dh-slide .dh-photos img{animation:none!important;transition:none!important}
+  #damals-heute .dh-slide.is-entering{animation:none!important}
 }
-@keyframes mlk-p2-crossfade{0%{opacity:0}100%{opacity:1}}
 @media(hover:hover) and (pointer:fine){
  .story-facts>div,.archive-feature,.e04-event{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease!important}
  .story-facts>div:hover,.archive-feature:hover,.e04-event:hover{transform:translateY(-3px) scale(1.015)!important;box-shadow:0 12px 24px #1e3d1e24!important;position:relative;z-index:1}
@@ -120,7 +119,7 @@ a:is(.footer-app-icon,.footer-social-link,.club-social-link):is(:hover,:focus-vi
  .mf-launcher:hover,.mf-btn:not(:disabled):hover{transform:translateY(-2px) scale(1.025)!important;box-shadow:0 10px 24px #1e3d1e26!important}
 }
 @media(prefers-reduced-motion:reduce){
- #damals-heute .dh-slide.is-entering{animation:none!important;opacity:1!important}
+ #damals-heute .dh-slide.is-entering,#damals-heute .dh-slide.is-entering .dh-photos{animation:none!important;opacity:1!important}
  .story-facts>div,.archive-feature,.e04-event,.mf-launcher,.mf-btn{transition:none!important;transform:none!important}
 }
 .mlk-camera{width:min(580px,calc(100% - 32px));max-height:90dvh;overflow:auto;border:1px solid #d4af37;border-radius:20px;padding:0;background:#fffdf6;color:#1e3d1e;box-shadow:0 24px 70px #10271455}
@@ -137,3 +136,17 @@ a:is(.footer-app-icon,.footer-social-link,.club-social-link):is(:hover,:focus-vi
 #market-faq-topics .mf-btn,#helper-faq-topics .mf-btn{min-width:0;gap:10px;padding:8px 12px;align-items:center}
 #market-faq-topics .mf-btn>span:last-child,#helper-faq-topics .mf-btn>span:last-child{min-width:0;overflow-wrap:anywhere}
 #market-faq-topics .mf-ic,#helper-faq-topics .mf-ic{width:36px;height:36px;flex-shrink:0}
+
+
+/* V6.0-P3: mobile hero contrast. Even pure white behind this scrim
+   yields >=5:1 for gold, and >=7.5:1 for the lead copy. Desktop unchanged. */
+@media(max-width:700px){
+  #start.hero::before{background:linear-gradient(180deg,rgba(11,30,16,.78) 0%,rgba(11,30,16,.82) 48%,rgba(11,30,16,.96) 100%)}
+  #start.hero .hero-grid{width:calc(100% - 32px)!important;max-width:1160px}
+  #start.hero .hero-copy{min-width:0}
+  #start.hero h1{line-height:1.12;overflow-wrap:anywhere;margin-bottom:24px}
+  #start.hero .hero-lead{color:#eef2e4;line-height:1.65}
+  #start.hero .eyebrow{letter-spacing:.15em;gap:10px;max-width:100%;line-height:1.4;flex-wrap:wrap}
+  #start.hero .eyebrow::before{width:32px;flex-shrink:0}
+  #start.hero .hero-actions .btn-secondary{background:rgba(16,39,26,.88);border-color:#adbea9;color:#fff}
+}
