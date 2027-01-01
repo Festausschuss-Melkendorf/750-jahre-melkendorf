@@ -710,7 +710,7 @@ function finish(ok,group,ids,n,pubTxt,now,confirmed){
   const ac=document.createElement('div');ac.className='actions';
   if(ok){const nw=document.createElement('button');nw.type='button';nw.className='btn';nw.textContent='Weiteren Beitrag einreichen';nw.addEventListener('click',()=>{form.reset();retry=null;locked=false;resetChallenge();form.hidden=false;document.querySelector('#einreichen .sub').hidden=false;document.querySelector('#einreichen .progress').hidden=false;form.querySelectorAll('input,select,textarea,button').forEach(el=>el.disabled=false);$('retryNotice').hidden=true;$('status').textContent='';$('submitBtn').textContent='Beitrag absenden ↑';$('result').hidden=true;applyArt();renderFiles();$('ty-files').focus();});ac.append(nw)}
   else{const p=document.createElement('p');p.textContent='Bitte kontaktieren Sie uns unter info@melkendorf-feiert.de.';r.append(p);const ref=document.createElement('p');ref.textContent='Referenz für eine Rückfrage: '+group;r.append(ref)}
-  if(ok){const ref=document.createElement('p');ref.textContent='Einreichungsnummer: '+group;r.append(ref,ac);}
+  if(ok){r.append(ac);}
   if(ok){files.forEach(x=>{if(x.url)URL.revokeObjectURL(x.url)});files=[];retry=null;form.reset();$('fileList').replaceChildren();$('story').value='';}
   r.focus();r.scrollIntoView({block:'center'});
 }
