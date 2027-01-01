@@ -1,0 +1,84 @@
+/* RC3 – approved visual behavior, no layout redesign. */
+.hero h1 .rc3-hero-word::after {
+  animation:none!important;transform:scaleX(0)!important;transform-origin:left center;
+  background:linear-gradient(90deg,#d4af37,#d4af37 76%,#b49a47)!important;
+}
+@keyframes rc3-line-fill { from {transform:scaleX(0)} to {transform:scaleX(1)} }
+.hero h1 .rc3-hero-word.rc3-fill::after {
+  transform:scaleX(1)!important;
+  animation:none!important;
+  transition:transform 1.15s cubic-bezier(.22,.8,.24,1) .18s!important;
+}
+/* Brief, small decorative fill on load also in reduced-motion mode; no moving layout. */
+@media(prefers-reduced-motion:reduce){
+  .hero h1 .rc3-hero-word.rc3-fill::after{transition:transform .35s ease-out .12s!important}
+}
+/* Do not wrap a vertical navigation into another overflowing column. */
+body[data-rc1-subpage] .site-header nav.rc2-nav,
+body[data-rc1-subpage] .site-header nav.rc2-nav.open{
+  flex-flow:column nowrap!important;align-items:stretch!important;box-sizing:border-box!important;
+  overflow-x:hidden!important;overflow-y:auto!important;scrollbar-width:thin!important;min-height:0;
+}
+@media(max-width:1020px){
+  body:not([data-rc1-subpage]) .site-header nav.rc2-nav,
+  body:not([data-rc1-subpage]) .site-header nav.rc2-nav.open{
+    flex-flow:column nowrap!important;align-items:stretch!important;box-sizing:border-box!important;
+    overflow-x:hidden!important;overflow-y:auto!important;scrollbar-width:thin!important;min-height:0;
+  }
+}
+.site-header nav.rc2-nav>.mlk-nav,.site-header nav.rc2-nav>a,.site-header nav.rc2-nav>.rc1-nav-legal{flex:0 0 auto!important;min-width:0!important}
+.site-header nav.rc2-nav>a,.site-header nav.rc2-nav .mlk-nav>summary,.site-header nav.rc2-nav .rc1-nav-legal>a,
+.site-header nav.rc2-nav .mlk-menu a,.site-header nav.rc2-nav .mlk-menu>span{
+  font-family:Inter,Arial,sans-serif!important;font-size:1rem!important;font-weight:700!important;line-height:1.35!important;
+}
+.site-header nav.rc2-nav .mlk-nav:not([open])>.mlk-menu{display:none!important}
+.site-header nav.rc2-nav .mlk-nav[open]>.mlk-menu{display:block!important;box-sizing:border-box!important}
+body[data-rc1-subpage] .site-header nav.rc2-nav .mlk-menu,
+body[data-rc1-subpage] .site-header nav.rc2-nav .mlk-menu>a{max-width:100%!important;min-width:0!important;overflow-wrap:anywhere;white-space:normal!important}
+@media(max-width:1020px){.site-header nav.rc2-nav .mlk-menu,.site-header nav.rc2-nav .mlk-menu>a{max-width:100%!important;min-width:0!important;overflow-wrap:anywhere;white-space:normal!important}}
+/* Existing page-specific FAQ launchers remain fixed. When menu obscures the same
+   corner, shift only the launcher left on wide screens; hide during menu interaction on mobile. */
+.mf-launcher,.rc3-faq-link{
+  position:fixed!important;right:16px!important;bottom:max(16px,env(safe-area-inset-bottom))!important;
+  z-index:80!important;border:2px solid #d4af37!important;border-radius:999px!important;
+  background:#1e3d1e!important;color:#fff!important;padding:0 22px!important;
+  min-height:52px!important;font:700 1rem/1.2 Inter,Arial,sans-serif!important;
+  display:inline-flex!important;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 8px 22px #1e3d1e44;
+}
+.mf-launcher.mf-away{visibility:visible!important;opacity:1!important;transform:none!important}
+body:has(.site-header .rc2-nav.open) .mf-launcher{visibility:hidden!important}
+.rc2-connect .story h2{color:#fff!important}
+.site-footer .footer-grid>div:last-child{padding-bottom:10px}
+.site-footer{padding-bottom:74px!important}
+@media(hover:hover){
+  .program-card,.e04-action-card,.e04-info-card,.e62-news-card,.visitor-card,.club-card,.travel-location-card,.info-card,.helper-areas li,.helper-assignment,.area-card,.card,.btn:not(:disabled),.mlk-action:not(:disabled){
+    transition:transform .18s ease,box-shadow .18s ease!important;
+  }
+  .program-card:hover,.e04-action-card:hover,.e04-info-card:hover,.e62-news-card:hover,.visitor-card:hover,.club-card:hover,.travel-location-card:hover,.info-card:hover,.helper-areas li:hover,.helper-assignment:hover,.area-card:hover,.card:hover{
+    transform:translateY(-3px) scale(1.025)!important;box-shadow:0 14px 28px #1e3d1e26!important;position:relative;z-index:1;
+  }
+  .btn:not(:disabled):hover,.mlk-action:not(:disabled):hover{transform:translateY(-2px) scale(1.025)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .program-card,.e04-action-card,.e04-info-card,.e62-news-card,.visitor-card,.club-card,.travel-location-card,.info-card,.helper-areas li,.helper-assignment,.area-card,.card,.btn,.mlk-action{transition:none!important}
+}
+/* Avoid covering a protected action: remain available at the opposite edge. */
+.mf-launcher.mf-away{right:auto!important;left:16px!important}
+@media(max-width:600px){.mf-launcher.mf-away{left:auto!important;right:16px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important}}
+
+/* RC3-P2: M-01 Navigation im schmalen Desktopbereich (nur Abstände) */
+@media (min-width:1021px) and (max-width:1099px){.site-header .main-nav.rc2-nav{column-gap:6px!important}}
+/* RC3-P2: H-01/M-05 Ausfüllhilfe unter dem tatsächlichen Header, begrenzte Höhe */
+body .mlk-coach{top:calc(var(--rc1-header,80px) + 10px)!important;max-height:min(45vh,calc(100vh - var(--rc1-header,80px) - 24px))!important;overflow:auto}
+@media (max-width:600px){body .mlk-coach{padding:10px 12px;font-size:.92rem}body .mlk-coach p{margin:2px 0 4px}}
+/* RC1.1: einheitlicher Kopf auf Unterseiten */
+body[data-rc1-subpage] .site-header .brand,body[data-rc1-subpage] .site-header .brand>*{text-indent:0;margin-left:0;padding-left:0;text-align:left;align-items:flex-start}
+body[data-rc1-subpage] .hero a.back{display:inline-block;margin-bottom:18px}
+/* RC3-P2: während der Ausfüllhilfe kein Anheben der Formularkarte (verschob die Hilfe unter den Header) */
+.form-card:has(.mlk-coach:not([hidden])):hover{transform:none!important}
+/* RC3-P3: Kontaktformular bis zur Freigabe gesperrt */
+.contact-gate{display:contents}
+.contact-gate:disabled button[type="submit"]{opacity:.55;cursor:not-allowed}
+.contact-locked{margin:0 0 16px;padding:12px 14px;border:2px solid #d4af37;border-radius:12px;background:#fff9e0;color:#1e3d22;font-weight:600}
+.contact-locked a{color:inherit;text-decoration:underline}
+.contact-locked[hidden]{display:none}

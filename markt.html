@@ -1,0 +1,337 @@
+<!doctype html><html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com 'sha256-wE3dEw0edoHxrYyvWTTQkkcvWh+egLsU4PBalmXrSY8=' 'sha256-NkbC+yyk7CQ9LNDOhvpQpjSlXe9n8kM6ZfN2w0sOis0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://forms.formward.eu https://challenges.cloudflare.com; form-action 'none'; frame-src https://challenges.cloudflare.com; base-uri 'none'"><title>Marktinteresse | 750 Jahre Melkendorf</title>
+<meta name="description" content="Marktinteresse zum Fest 750 Jahre Melkendorf: Informationen zur unverbindlichen Interessenbekundung."><style>
+:root{--deep:#1E3D1E;--forest:#51733A;--sage:#A8B98A;--pale:#DFE8D1;--gold:#D4AF37;--sun:#E8C261;--cream:#F7F5EE;--muted:#4f5c4f;--ink:#1f2d1f;--err:#9b2c1d;--errbg:#fdf0ed;--ok:#2f6b2f;--shadow:0 14px 40px rgba(30,61,30,.10)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:1.125rem;line-height:1.6;background:var(--cream);color:var(--ink);overflow-x:clip}
+a{color:var(--deep)}
+:focus-visible{outline:3px solid #b8860b;outline-offset:3px;border-radius:6px}
+.container{width:min(1100px,calc(100% - 32px));margin:auto}
+.serif{font-family:Georgia,"Times New Roman",serif}
+/* Vorschauleiste (nur Entwurf) */
+#pv{background:#2a2a2a;color:#fff;font-size:.9rem;padding:9px 0}
+#pv .container{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+#pv label{display:flex;gap:8px;align-items:center}
+#pv select{font:inherit;font-size:.9rem;padding:4px 8px;border-radius:8px;border:0}
+/* Kopf */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(247,245,238,.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(30,61,30,.1)}
+.nav-wrap{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:#fff;font-weight:800;font-size:.95rem}
+.brand strong{display:block;color:var(--deep);font-size:1.1rem;line-height:1.15}
+.brand small{display:block;color:var(--muted);font-size:.8rem}
+.menu summary{list-style:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid rgba(30,61,30,.2);background:#fff;font-weight:800;color:var(--deep)}
+.menu summary::-webkit-details-marker{display:none}
+.menu{position:relative}
+.menu nav{position:absolute;right:0;top:calc(100% + 8px);width:min(280px,calc(100vw - 28px));background:#fff;border:1px solid rgba(30,61,30,.1);border-radius:16px;box-shadow:var(--shadow);padding:8px;display:grid}
+.menu nav a{padding:12px;border-radius:10px;text-decoration:none;font-weight:700}
+.menu nav a:hover{background:var(--cream)}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 24px;border:2px solid var(--deep);border-radius:999px;background:var(--deep);color:#fff;font:inherit;font-weight:800;text-decoration:none;cursor:pointer}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-2{background:#fff;color:var(--deep)}
+.btn-sm{min-height:44px;padding:8px 16px;font-size:1rem}
+@media (hover:hover) and (pointer:fine){.btn:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(30,61,30,.18)}}
+/* Hero */
+.hero{padding:56px 0 40px;background:radial-gradient(circle at 85% 8%,rgba(232,194,97,.28),transparent 30%),linear-gradient(180deg,#fff,#f3f7ed)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+.eyebrow{color:#7a5d00;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;font-weight:800;margin:0 0 10px}
+h1{margin:0 0 16px;color:var(--deep);font-family:Georgia,serif;font-size:clamp(2.2rem,5.4vw,4rem);line-height:1.05}
+.lead{font-size:1.2rem;color:var(--muted);max-width:640px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.hero .cta span{color:var(--muted);font-size:.95rem}
+.card{background:#fff;border:1px solid rgba(30,61,30,.12);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+.card h2,.card h3{margin:0 0 12px;color:var(--deep);font-family:Georgia,serif;line-height:1.2}
+.how{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.how li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.how b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,var(--gold),var(--sun));color:var(--deep);font-size:1.1rem}
+.how strong{display:block;color:var(--deep)}
+.how span{color:var(--muted);font-size:1rem}
+.wanted{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;list-style:none;padding:0;margin:18px 0 0}
+.wanted li{background:#fff;border:1px solid rgba(30,61,30,.12);border-left:5px solid var(--forest);border-radius:14px;padding:12px 14px;font-weight:600;color:var(--deep)}
+/* Formular */
+.section{padding:48px 0 64px}
+.form-card{padding:clamp(18px,4vw,36px);border-top:6px solid var(--forest);scroll-margin-top:90px}
+.form-card>h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.progress{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px;padding:0;list-style:none}
+.progress li{padding:8px 14px;border-radius:999px;border:1px solid rgba(30,61,30,.15);background:var(--cream);font-weight:700;font-size:.95rem;color:var(--muted)}
+.progress li[data-done="true"]{background:#e6f0dc;border-color:var(--forest);color:var(--deep)}
+.progress li[data-done="true"]::before{content:"✓ "}
+fieldset{border:0;margin:0 0 30px;padding:0;min-width:0}
+legend,.lbl{display:block;padding:0;margin:0 0 10px;font-weight:800;color:var(--deep);font-size:1.15rem}
+.stepno{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--deep);color:#fff;font-size:1rem;margin-right:10px;vertical-align:middle}
+.hint{color:var(--muted);font-size:.98rem;margin:0 0 10px}
+.opt{font-weight:500;color:var(--muted);font-size:.95rem}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pick{position:relative}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick label{display:flex;flex-direction:column;gap:4px;min-height:96px;padding:14px;border:2px solid rgba(30,61,30,.2);border-radius:16px;background:#fff;cursor:pointer;font-weight:800;color:var(--deep)}
+.pick label small{font-weight:500;color:var(--muted);font-size:.92rem;line-height:1.35}
+.pick input:checked+label{border-color:var(--deep);background:#eef4e6;box-shadow:inset 0 0 0 2px var(--deep)}
+.pick input:checked+label::after{content:"✓ ausgewählt";font-size:.85rem;color:var(--ok);font-weight:800}
+.pick input:focus-visible+label{outline:3px solid #b8860b;outline-offset:3px}
+.note{margin:14px 0 0;padding:14px 16px;border-radius:14px;background:#fff9e8;border:1px solid rgba(212,175,55,.5);font-size:1rem}
+input[type=text],input[type=email],input[type=tel],textarea,select{width:100%;min-height:54px;padding:13px 14px;border:2px solid rgba(30,61,30,.3);border-radius:14px;background:#fff;color:var(--ink);font:inherit}
+textarea{min-height:170px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:3px solid #b8860b;outline-offset:2px;border-color:var(--deep)}
+.field{margin:0 0 20px}
+.field[aria-invalid-group=true] input,.field[aria-invalid-group=true] textarea{border-color:var(--err);background:var(--errbg)}
+.err{display:none;margin:8px 0 0;color:var(--err);font-weight:700;font-size:1rem}
+.err.on{display:block}
+.err::before{content:"⚠ "}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.addbar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.addbar input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.files{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.files li{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:8px;border:1px solid rgba(30,61,30,.15);border-radius:14px;background:#fff}
+.thumb{width:64px;height:64px;border-radius:10px;background:var(--pale);display:grid;place-items:center;overflow:hidden;font-size:1.6rem}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.fname{font-weight:700;overflow-wrap:anywhere;line-height:1.3}
+.fsize{color:var(--muted);font-size:.9rem}
+.sum{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#eef3e7;color:var(--deep);font-weight:700}
+.parts{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:#fff9e8;border:1px solid rgba(212,175,55,.5)}
+details.more{border:1px solid rgba(30,61,30,.18);border-radius:16px;background:#fbfcf8;padding:0}
+details.more>summary{cursor:pointer;list-style:none;padding:16px 18px;min-height:56px;font-weight:800;color:var(--deep);display:flex;justify-content:space-between;align-items:center;gap:10px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"+";font-size:1.5rem;line-height:1}
+details.more[open]>summary::after{content:"–"}
+.more-body{padding:4px 18px 18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips .pick label{min-height:46px;padding:8px 14px;border-radius:999px;flex-direction:row;font-weight:700;font-size:1rem}
+.chips .pick input:checked+label::after{content:"✓"}
+.check{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;margin:0 0 14px;line-height:1.5}
+.check input{width:26px;height:26px;margin:2px 0 0;accent-color:var(--deep)}
+.radios{display:grid;gap:10px}
+.radios .check{margin:0;padding:12px 14px;border:2px solid rgba(30,61,30,.2);border-radius:14px;background:#fff}
+.legal{padding:18px;border-radius:18px;background:#fff9e8;border:1px solid rgba(212,175,55,.45)}
+.chal{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 16px;border:2px dashed rgba(30,61,30,.3);border-radius:14px;background:#f2f6ec}
+.chal b{color:var(--deep)}
+.summary-err{display:none;margin:0 0 22px;padding:16px 18px;border:2px solid var(--err);border-radius:16px;background:var(--errbg);color:#5a1a10}
+.summary-err.on{display:block}
+.summary-err h3{margin:0 0 6px;font-size:1.1rem;font-family:inherit}
+.summary-err ul{margin:0;padding-left:22px}
+.summary-err a{color:#5a1a10;font-weight:700}
+.send{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+.status{flex:1 1 240px;min-width:0;overflow-wrap:anywhere;font-weight:600}
+progress{width:100%;height:16px;accent-color:var(--forest)}
+.result{margin-top:22px;padding:22px;border-radius:20px;border:2px solid var(--forest);background:#f4f8ed}
+.result.bad{border-color:#b8860b;background:#fff8e8}
+.result h3{margin:0 0 8px;font-family:Georgia,serif;font-size:1.6rem;color:var(--deep)}
+.refno{display:inline-block;padding:10px 14px;border-radius:12px;background:#fff;border:1px solid rgba(30,61,30,.2);font-size:1.3rem;font-weight:800;letter-spacing:.03em;overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+/* Hilfe & FAQ */
+.help{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:34px}
+.faq details{border:1px solid rgba(30,61,30,.15);border-radius:14px;background:#fff;margin:0 0 10px}
+.faq summary{cursor:pointer;padding:14px 16px;font-weight:800;color:var(--deep);min-height:52px;display:flex;align-items:center}
+.faq details p{margin:0;padding:0 16px 16px;color:var(--muted)}
+.site-footer{background:var(--deep);color:#fff;padding:30px 0}
+.site-footer a{color:#fff}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:900px){.hero-grid,.help{grid-template-columns:1fr}.types{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+@media(max-width:600px){body{font-size:1.0625rem}.hero{padding:30px 0 28px}.card{padding:18px 14px;border-radius:20px}.brand small{display:none}.files li{grid-template-columns:52px 1fr}.files li .btn{grid-column:1/-1;width:100%}.thumb{width:52px;height:52px}.send .btn{width:100%}.addbar .btn{flex:1 1 100%}.actions .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* DA03: gemeinsame Gestaltung wie R01.1/E06.4.3 */
+:root{--forest:#315a2b;--gold-text:#806400}html{scroll-padding-top:96px}body{font-family:Inter,Arial,sans-serif;background:var(--cream)}[hidden]{display:none!important}.container{width:min(1160px,calc(100% - 40px));min-width:0}.skip{position:absolute;left:12px;top:-200px;z-index:200;background:white;padding:12px}.skip:focus{top:12px}.site-header{position:sticky;top:0;z-index:50;background:var(--deep);color:#fff;border-bottom:3px solid var(--gold);backdrop-filter:none}.nav-wrap{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:block;text-decoration:none;text-transform:uppercase;line-height:1;flex-shrink:0}.brand-kicker{display:block;color:var(--sun);font-size:.78rem;letter-spacing:.14em;font-weight:700}.brand strong{font-family:Georgia,serif;font-size:1.35rem;color:white}.main-nav{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.main-nav a{color:white;text-decoration:none;font-size:.94rem;font-weight:700;min-height:44px;display:inline-flex;align-items:center}.main-nav a:hover,.main-nav a:focus-visible{color:var(--sun)}.main-nav .nav-cta{padding:10px 18px;background:var(--gold);color:var(--deep);border-radius:999px}.nav-toggle{display:none;border:0;border-radius:8px;background:var(--gold);color:var(--deep);font:inherit;font-weight:700;min-height:44px;padding:8px 18px;cursor:pointer}.site-header :focus-visible,.site-footer :focus-visible{outline-color:var(--sun)}
+.hero{position:relative;background:radial-gradient(ellipse at 87% 14%,#d4af3733,transparent 42%),linear-gradient(120deg,#1e3d1e,#315a2b);color:white;padding:32px 0 42px}.hero h1{color:#fff;font-size:clamp(2.4rem,5vw,4.4rem)}.hero .eyebrow{color:var(--sun)}.hero .lead,.hero .cta span{color:#f0f3e8}.hero .cta span a,.breadcrumb{color:white}.hero .cta .btn{background:var(--gold);border-color:var(--gold);color:var(--deep)}.hero .card{background:#fffdf8;color:var(--ink)}.hero .wanted li{background:#ffffff0c;color:#fff;border-color:#ffffff30;border-left-color:var(--gold)}.hero .wanted+*{color:white}.hero .container>p.lead{color:#fff!important}.breadcrumb{display:inline-flex;align-items:center;min-height:44px;font-size:.94rem;font-weight:700;text-decoration:none;margin-bottom:16px}.wave{display:block;width:100%;height:34px;background:var(--cream)}.hero-grid{align-items:center;gap:clamp(24px,4vw,48px)}.card{background:#fffdf8;border-color:#d6ddcd;box-shadow:0 12px 32px #1e3d1e0e}.form-card{border-top:5px solid var(--gold)}.section{padding:30px 0 64px}.btn{border-radius:999px}.faq summary{list-style:none;justify-content:space-between;gap:10px}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:'+';color:var(--gold-text);font-size:1.3rem;flex-shrink:0}.faq details[open] summary::after{content:'−'}.faq details{background:#fffdf8}.faq details[open]{border-color:#a8b98a}.files li{min-width:0}.files li>div{min-width:0}.fname{overflow-wrap:anywhere}.wanted{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}.site-footer{background:#132b17;border-top:4px solid var(--gold);color:#dce5d7;padding:36px 0}.footer-grid{display:flex;justify-content:space-between;gap:24px;align-items:center}.footer-grid p{margin:6px 0}.footer-grid div:last-child{display:flex;gap:20px;align-items:center;justify-content:flex-end;flex-wrap:wrap}.site-footer a{color:white;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.footer-app-icon{width:44px;height:44px;justify-content:center;border-radius:50%;border:1px solid #ffffff44;background:#ffffff12}.footer-app-icon svg{width:21px;height:21px;fill:currentColor}.footer-app-icon:hover{background:var(--gold);color:var(--deep)}
+@media(min-width:1600px){.container{width:min(1380px,calc(100% - 72px))}}@media(max-width:1020px){.nav-toggle{display:block}.main-nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--deep);padding:16px 20px;border-bottom:3px solid var(--gold);max-height:calc(100dvh - 80px);overflow:auto;scrollbar-width:none}.main-nav::-webkit-scrollbar{display:none}.main-nav.open{display:flex;flex-direction:column;align-items:stretch;gap:4px}.main-nav a{padding:8px 12px}.hero-grid{grid-template-columns:1fr}}@media(max-width:600px){.container{width:calc(100% - 28px)}.nav-wrap{min-height:66px}.brand strong{font-size:1.18rem}.hero{padding:24px 0 28px}.hero h1{font-size:clamp(2.15rem,9vw,3rem)}.footer-grid{flex-direction:column;align-items:flex-start}.footer-grid div:last-child{justify-content:flex-start}.form-card .progress li{padding:8px 10px;font-size:.86rem}.types .pick label{min-height:84px}.help a:not(.btn),.note a,.legal a{display:inline-block;min-height:44px;align-content:center}.hero .cta span a{display:inline-block;min-height:44px;align-content:center}.form-card{scroll-margin-top:16px}#pv select{min-height:44px;max-width:100%}#pv label{flex-wrap:wrap;min-width:0} .how li{grid-template-columns:40px minmax(0,1fr)}.how b{width:40px;height:40px}}
+
+.help{align-items:start}.help>.card{align-self:start;height:auto;min-height:0}.help>.card p:last-child{margin-bottom:0}
+
+/* Gemeinsamer FAQ-Assistent, aus Startseite adaptiert */
+.mf-launcher,.mf-panel{box-sizing:border-box;font-family:Inter,Arial,sans-serif}
+.mf-panel *{box-sizing:border-box}
+.mf-launcher{position:fixed;right:16px;bottom:16px;z-index:80;min-height:52px;padding:0 22px;border:2px solid var(--e6-gold);border-radius:999px;background:var(--e6-forest);color:#fff;font:700 1rem/1.2 Inter,Arial,sans-serif;box-shadow:0 10px 30px #1e3d1e66;cursor:pointer;transition:opacity .25s,transform .25s var(--e6-ease)}
+.mf-launcher.mf-away{visibility:hidden;opacity:0;transform:translateY(8px)}
+.mf-launcher:hover{background:#2a5230}
+.mf-panel{display:none;margin:0;padding:0;overflow:hidden;color:#243424;background:#fffdf4;border:0;border-radius:var(--e6-r-dialog);box-shadow:0 30px 80px rgba(9,24,12,.45)}
+.mf-panel[open]{display:flex;flex-direction:column}
+.mf-panel::backdrop{background:rgba(9,24,12,.55);backdrop-filter:blur(2px)}
+.mf-panel:not(.e05-inline){position:fixed;inset:auto 16px 16px auto;width:min(440px,calc(100vw - 32px));max-height:min(740px,calc(100dvh - 32px))}
+.mf-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px 16px;color:#fff;background:linear-gradient(135deg,#1e3d1e,#315a2b);border-bottom:3px solid var(--e6-gold)}
+.mf-title{margin:0;font:700 1.45rem/1.15 Georgia,serif;color:#fff}
+.mf-title:focus{outline:none}
+.mf-close{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:#fff;color:var(--deep);font-size:1.15rem;cursor:pointer}
+.mf-scroll{flex:1 1 auto;min-height:0;padding:16px 20px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#9db38a transparent}
+.mf-draft{margin:0 0 10px;padding:10px 14px;font-size:.82rem;font-weight:700;line-height:1.45;color:#4a3b00;background:#fff7d6;border:1px solid #e4cd7a;border-left:4px solid var(--e6-gold);border-radius:12px}
+.mf-note{margin:8px 0;color:#4f5b4f;font-size:.88rem;line-height:1.45;overflow-wrap:anywhere}
+.mf-note a,.mf-panel a{color:#6f5300;font-weight:700;text-decoration:underline}
+.mf-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.mf-btn{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;color:var(--e6-ink);background:#fff;border:1px solid #d2dcc1;border-radius:16px;font:700 .95rem/1.25 Inter,Arial,sans-serif;text-align:left;white-space:normal;overflow-wrap:break-word;hyphens:auto;cursor:pointer;transition:transform .25s var(--e6-ease),box-shadow .25s var(--e6-ease),border-color .2s}
+.mf-ic{flex:none;display:grid;place-items:center;width:38px;height:38px;color:var(--e6-leaf);background:#eef3e2;border-radius:12px}
+.mf-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mf-ic svg .g{stroke:#c49a1a}
+.mf-choices{display:grid;gap:8px;margin:10px 0}
+.mf-choices .mf-btn{min-height:48px;border-radius:14px;font-size:.93rem}
+.mf-form{display:flex;align-items:stretch;gap:10px;margin:12px 0}
+.mf-form input{flex:1;min-width:0;width:100%;min-height:52px;padding:8px 18px;color:#243424;background:#fff;border:1.5px solid #b9c9a9;border-radius:999px;font-size:16px}
+.mf-primary{justify-content:center;min-height:52px;padding:0 22px;color:#fff;background:var(--e6-forest);border-color:var(--e6-forest);border-radius:999px}
+.mf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mf-output{min-height:45px;padding-top:6px;overflow-wrap:anywhere;border-top:1px solid #e6e9d6}
+.e05-back{display:flex;margin-bottom:8px;min-height:44px;border-radius:999px}
+.mf-answer{margin:6px 0;padding:16px;line-height:1.5;background:#fff;border:1px solid #dbe4cc;border-radius:16px}
+.mf-answer h3{margin:8px 0;font:700 1.1rem/1.3 Georgia,serif;color:var(--deep)}
+.mf-answer p{margin:6px 0}
+.mf-tag{color:#6f5300;font-size:.82rem;font-weight:700}
+.mf-contact{flex:none;margin:0;padding:12px 20px;background:#fffdf4;border-top:1px solid #e6dfb4}
+.mf-launcher:focus-visible,.mf-panel button:focus-visible,.mf-panel input:focus-visible,.mf-panel a:focus-visible{outline:3px solid #6f5300}
+.mf-panel:not(.e05-inline) .mf-contact{background:var(--e6-paper)}
+.e62-ask{margin:12px 0;white-space:normal}.e62-question{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px;background:#fff;border:1px solid #d2dcc1;border-radius:16px}.e62-question h3,.e62-question p,.e62-question .e62-field:has(#e62-mail),.e62-question .e62-field:has(#e62-topic),.e62-question .e62-field:has(textarea),.e62-question .e62-check,.e62-question button{grid-column:1/-1}.e62-question h3{margin:0;color:var(--deep);font-family:Georgia,serif}.e62-field{min-width:0;display:grid;gap:4px}.e62-field label{font-weight:700;font-size:.88rem;color:var(--deep)}.e62-field input,.e62-field select,.e62-field textarea{width:100%;min-width:0;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;border:1px solid #b9c9a9;border-radius:10px;background:white;color:#243424}.e62-field textarea{min-height:110px;resize:vertical}.e62-question .e62-check{display:flex;align-items:start;gap:9px;font-size:.85rem}.e62-question .e62-check input{flex:none;min-height:20px;width:20px;margin-top:3px}.e62-question button:disabled{opacity:.6}
+:root{--e6-gold:#d4af37;--e6-forest:#1e3d1e;--e6-leaf:#315a2b;--e6-ink:#243424;--e6-paper:#fffdf4;--e6-r-dialog:22px;--e6-ease:ease}
+.mf-panel{box-sizing:border-box;isolation:isolate;clip-path:inset(0 round 22px);font-size:16px;line-height:1.55}.mf-scroll{background:#fffdf4;scrollbar-width:none}.mf-scroll::-webkit-scrollbar{display:none}.mf-panel .mf-form input{font-size:16px}.mf-panel .mf-contact{background:#fffdf4}.mf-panel .mf-contact a{display:inline-flex;align-items:center;min-height:44px}.mf-panel .mf-form input[type=checkbox]{width:20px;min-height:20px;padding:0;flex:none}.mf-panel .e62-field input,.mf-panel .e62-field select,.mf-panel .e62-field textarea{border-radius:10px;font-size:16px}.mf-panel .e62-question{grid-template-columns:repeat(2,minmax(0,1fr))}.mf-panel .mf-output>p{margin:8px 0}.mf-panel .mf-btn{min-width:0}.mf-panel .mf-topics{margin:14px 0}.mf-panel .mf-title{font-size:1.45rem;color:#fff}.mf-panel .mf-note{font-size:.88rem}.mf-panel .mf-contact{overflow-wrap:anywhere}.mf-panel .mf-close{min-width:44px;min-height:44px}.mf-panel .mf-form input[type=search]{border-radius:999px}.mf-panel .mf-primary{color:#fff}.mf-launcher{z-index:90}.site-footer{padding-bottom:90px}
+@media(max-width:600px){.mf-launcher{right:12px;bottom:12px;min-height:48px;padding:0 18px}.mf-panel:not(.e05-inline){inset:8px;width:auto;max-height:calc(100dvh - 16px)}.mf-scroll{padding:14px 16px}.mf-panel .mf-btn{gap:7px;padding:8px 10px}.mf-panel .mf-ic{width:30px;height:30px}.mf-panel .mf-primary{padding:0 14px}.mf-panel .e62-question{grid-template-columns:1fr}.mf-panel .mf-contact{padding:8px 16px}.mf-panel .mf-contact a{min-height:44px}.mf-panel .mf-form input{padding:8px 12px}}
+@media(max-width:350px){.mf-panel .mf-topics{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.mf-launcher,.mf-btn{transition:none}}
+
+
+/* DA03.2 / R02.2 */
+@media(max-width:700px),(pointer:coarse){.site-header .brand{min-height:44px;display:inline-flex;flex-direction:column;justify-content:center}}
+
+/* Marktinteresse – nur seitenspezifische Ergänzungen, Original-Dorfarchiv-CSS unverändert. */
+.market-hero-note{margin-top:24px;color:inherit;font-weight:600;max-width:70ch}.market-guide{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;margin-bottom:24px;align-items:stretch}.market-guide h2,.market-help h2{margin-top:0}.market-video{background:#e8e9e3;border:1px solid #c5c9bc;border-radius:16px;display:grid;justify-items:center;align-content:center;gap:8px;min-height:180px;padding:20px;text-align:center;color:#50564b}.market-video-icon{font-size:1.6rem}.market-video button:disabled,.send button:disabled{opacity:.6;cursor:not-allowed;transform:none}.market-fields{display:grid;grid-template-columns:1fr 1fr;gap:20px}.market-upload{padding:18px;border:1px dashed var(--sage);border-radius:12px;background:var(--cream)}.market-upload input[type=file]{display:block;width:100%;font:inherit;margin:10px 0}.market-trap{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}.market-help{margin-top:24px}.market-error{background:var(--errbg);color:var(--err);border:1px solid var(--err);border-radius:8px;padding:12px 18px}.market-error a{color:inherit}@media(max-width:700px){.market-guide,.market-fields{grid-template-columns:1fr}.market-video{min-height:150px}}
+
+/* T04d gemeinsame Oberfläche */
+:root{--mlk-dark:#1e3d1e;--mlk-gold:#d4af37;--mlk-paper:#fffdf4}
+.mlk-nav{position:relative;display:block;color:inherit;min-width:0}
+.mlk-nav>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:44px;font-weight:700;white-space:nowrap}
+.mlk-nav>summary::-webkit-details-marker,.mlk-select>summary::-webkit-details-marker{display:none}
+.mlk-nav>summary:after,.mlk-select>summary:after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 3px 4px 5px}
+.mlk-nav[open]>summary{color:var(--mlk-gold)}
+.mlk-menu{position:absolute;top:100%;left:0;min-width:235px;max-width:min(330px,90vw);width:max-content;padding:8px;background:#fffdf4;color:#1e3d1e;border:1px solid #d5dac5;border-top:3px solid #d4af37;border-radius:12px;box-shadow:0 12px 32px #10251833;z-index:90}
+.main-nav .mlk-menu a,.main-nav .mlk-menu span{display:block;color:#1e3d1e;padding:11px 13px;border-radius:8px;text-decoration:none;white-space:normal;font-size:.93rem;line-height:1.35}
+.main-nav .mlk-menu a:hover,.main-nav .mlk-menu a:focus-visible{background:#edf1e4;color:#1e3d1e;box-shadow:inset 3px 0 #d4af37}
+.mlk-menu [aria-disabled=true]{opacity:.48;cursor:not-allowed}
+.mlk-menu .mlk-sep{border-top:1px solid #d7ddc9;margin-top:5px;padding-top:9px}
+.mlk-clubs{max-width:1180px;margin:0 auto;padding:30px 24px 40px}
+.mlk-clubs h2{color:#1e3d1e;font:700 1.65rem Georgia,serif;margin:0 0 16px}
+.mlk-clubgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.mlk-clubgrid a{padding:16px;background:#fffdf4;border:1px solid #b7c4a4;border-radius:14px;color:#1e3d1e;text-decoration:none;font-weight:700;display:flex;align-items:center;gap:10px;justify-content:space-between;transition:transform .2s,box-shadow .2s,border .2s}
+.mlk-clubgrid a:hover,.mlk-clubgrid a:focus-visible,.acts li:hover{transform:translateY(-4px);border-color:#d4af37;box-shadow:0 10px 24px #1e3d1e19}
+.acts li{transition:transform .2s,box-shadow .2s,border-color .2s}.acts li:hover{background:#fffdf4}
+.mlk-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 17px;border-radius:999px;border:1px solid #a8b98a;background:#fffdf4;color:#1e3d1e;font-weight:700;text-decoration:none;cursor:pointer;font:inherit;font-weight:700}
+.mlk-action:hover,.mlk-action:focus-visible{border-color:#d4af37;box-shadow:0 0 0 2px #d4af3744}
+.mlk-action.primary{background:#1e3d1e;color:white;border-color:#1e3d1e}
+.mlk-action:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.mlk-dialog{width:min(650px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:22px;background:#fffdf4;color:#243424;box-shadow:0 30px 80px #10251866;overflow:auto}
+.mlk-dialog::backdrop{background:#09180c9e;backdrop-filter:blur(3px)}
+.mlk-dhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 24px;background:linear-gradient(135deg,#1e3d1e,#315a2b);border-bottom:3px solid #d4af37;color:white}
+.mlk-dhead h2{font:700 1.5rem Georgia,serif;margin:0;color:white}.mlk-dhead button{flex:none;border:0;background:white;color:#1e3d1e;border-radius:50%;width:44px;height:44px;font-size:24px;cursor:pointer}
+.mlk-dbody{padding:20px 24px}.mlk-dbody p{margin:0 0 12px}.mlk-event{padding:14px 0;border-bottom:1px solid #dae1d0;display:grid;grid-template-columns:105px 1fr;gap:16px}.mlk-event:last-child{border:0}.mlk-event time{font-weight:700;color:#1e3d1e}
+.mlk-tools{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 20px}
+.mlk-guide{display:grid;gap:12px}.mlk-guide button,.mlk-guide a{text-align:left;justify-content:flex-start;border-radius:12px;text-decoration:none;min-height:54px}
+.mlk-coach{position:sticky;top:80px;z-index:20;background:#fff9dd;border:2px solid #d4af37;box-shadow:0 8px 26px #1e3d1e17;border-radius:14px;padding:14px 18px;margin:12px 0 20px;color:#243424}
+.mlk-coach p{margin:4px 0 8px}.mlk-coach strong{color:#1e3d1e}.mlk-coach .mlk-tools{margin:8px 0 0}.mlk-highlight{outline:3px solid #d4af37;outline-offset:4px;scroll-margin-top:200px}
+.mlk-select{position:relative;min-width:0;width:100%;color:#1e3d1e}
+.mlk-select>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;min-height:44px;padding:10px 14px;border:1px solid #bac8b5;border-radius:10px;background:#fff;cursor:pointer;line-height:1.4;text-align:left;overflow-wrap:anywhere}
+.mlk-select[open]>summary,.mlk-select>summary:focus-visible{border-color:#a47b28;outline:2px solid #d4af37;outline-offset:2px}
+.mlk-options{position:absolute;top:calc(100% + 5px);left:0;right:0;min-width:140px;padding:5px;background:#fffdf4;border:1px solid #c5d0b6;border-top:3px solid #d4af37;border-radius:12px;box-shadow:0 12px 28px #17352230;z-index:100;max-height:250px;overflow:auto}
+.mlk-options button{display:block;width:100%;background:transparent;color:#1e3d1e;text-align:left;border:0;border-radius:8px;padding:10px;cursor:pointer;min-height:40px;font:inherit}
+.mlk-options button:hover,.mlk-options button:focus-visible{background:#e8efdf}.mlk-options button[aria-pressed=true]{background:#1e3d1e;color:white}
+.mlk-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;min-height:0!important;padding:0!important;clip-path:inset(50%)}
+dialog,dialog *, .mlk-options,.e05-options,.club-list,.side,.card.tbl,.mf-scroll,.d03-content{scrollbar-width:none}
+dialog::-webkit-scrollbar,dialog *::-webkit-scrollbar,.mlk-options::-webkit-scrollbar,.e05-options::-webkit-scrollbar,.club-list::-webkit-scrollbar,.side::-webkit-scrollbar,.card.tbl::-webkit-scrollbar{display:none}
+@media(max-width:850px){.main-nav .mlk-menu{position:static;width:100%;max-width:none;box-shadow:none;margin:4px 0}.mlk-nav>summary{padding:6px 0}.mlk-coach{top:12px}.mlk-event{grid-template-columns:85px 1fr}}
+@media(prefers-reduced-motion:reduce){.mlk-clubgrid a,.acts li{transition:none}}
+
+
+.main-nav .mlk-menu a,.main-nav .mlk-menu span{white-space:nowrap}
+.main-nav .mlk-menu.mlk-club-menu,.main-nav .mlk-menu.mlk-calendar-menu{width:max-content;max-width:calc(100vw - 32px);min-width:0}
+.main-nav .mlk-menu.mlk-club-menu a,.main-nav .mlk-menu.mlk-calendar-menu a{display:flex;align-items:center;gap:12px;padding:8px 12px;min-height:44px}
+.main-nav .mlk-menu .mlk-nav-logo{width:36px;height:36px;flex:0 0 36px;object-fit:contain;background:white;padding:3px;border-radius:7px;border:1px solid #e1e4d7}
+.main-nav .mlk-menu.mlk-calendar-menu{background:#edf1e4;border-top-color:#a8b98a}
+.main-nav .mlk-menu.mlk-calendar-menu a{border-bottom:1px solid #d5dac5;border-radius:7px}
+.main-nav .mlk-menu.mlk-calendar-menu a:last-child{border-bottom:0}
+.main-nav .mlk-calendar-menu a:first-child,.main-nav .mlk-club-menu a:first-child{font-weight:800;border-bottom:1px solid #d4af37}
+.main-nav .mlk-menu .mlk-nav-symbol{display:inline-grid;place-items:center;flex:0 0 36px;width:36px;height:36px;font-size:1.2rem;padding:0;background:#dfe8d1;border-radius:7px;color:#1e3d1e}
+.main-nav .mlk-calendar-menu .mlk-nav-symbol{background:#1e3d1e;color:#fff}
+@media(min-width:1021px){.main-nav .mlk-club-menu,.main-nav .mlk-calendar-menu{left:auto!important;right:0!important}}
+@media(max-width:1020px){.main-nav .mlk-menu{position:static!important;width:100%!important;max-width:none!important}.main-nav .mlk-menu a,.main-nav .mlk-menu span{white-space:normal}.main-nav .mlk-nav{width:100%}}
+@media(max-width:520px){.main-nav .mlk-menu.mlk-club-menu a,.main-nav .mlk-menu.mlk-calendar-menu a{gap:7px;padding:7px 8px;font-size:.81rem}.main-nav .mlk-menu .mlk-nav-logo,.main-nav .mlk-menu .mlk-nav-symbol{width:30px;height:30px;flex-basis:30px}}
+
+.site-header .nav-toggle{display:inline-flex!important;align-items:center;gap:9px;background:#d4af37!important;color:#1e3d1e!important;font-weight:800;border:0;border-radius:999px;padding:10px 20px!important;cursor:pointer}
+.site-header .nav-toggle:before{content:"";width:16px;height:12px;display:inline-block;border-top:2px solid currentColor;border-bottom:2px solid currentColor;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat}
+.site-header .main-nav{display:none!important;position:absolute!important;top:100%!important;left:auto!important;right:clamp(12px,3vw,48px)!important;width:min(510px,calc(100vw - 24px));max-height:calc(100dvh - 100px);overflow:auto;scrollbar-width:none;background:#1e3d1e!important;color:white;border:1px solid #a8b98a;border-top:3px solid #d4af37;border-radius:0 0 16px 16px!important;padding:12px!important;box-shadow:0 15px 40px #10251844;z-index:100}
+.site-header .main-nav.open{display:flex!important;flex-direction:column;align-items:stretch;gap:2px!important}
+.site-header .main-nav>a{display:block;color:white;padding:9px 12px!important;border-radius:8px}
+.site-header .main-nav>a:hover,.site-header .main-nav>a:focus-visible{background:#315a2b;color:#fff}
+.site-header .main-nav .mlk-nav{width:100%}
+.site-header .main-nav .mlk-nav>summary{padding:9px 12px;justify-content:space-between}
+.site-header .main-nav .mlk-menu{position:static!important;width:100%!important;max-width:none!important;box-shadow:none;margin:0 0 4px;box-sizing:border-box}
+.site-header .main-nav .mlk-menu a,.site-header .main-nav .mlk-menu span{white-space:normal}
+@media(min-width:550px){.site-header .main-nav .mlk-menu.mlk-club-menu a,.site-header .main-nav .mlk-menu.mlk-calendar-menu a{white-space:nowrap}}
+
+
+/* Marktinteresse P2: Original-Menü und Dialoge der Unterseiten. */
+.hero a.back,.hero a.back:visited,.hero a.back:hover,.hero a.back:focus-visible{color:#fff!important;text-decoration:none}.hero a.back:hover,.hero a.back:focus-visible{text-decoration:underline;text-underline-offset:4px}
+#market-form .field input:not([type=checkbox]):not([type=radio]):not([type=file]),#market-form .field textarea{display:block;width:100%;max-width:100%;min-height:54px;padding:13px 14px;border:2px solid rgba(30,61,30,.3);border-radius:14px;background:white;color:var(--ink);font:inherit}
+#market-form .field textarea{min-height:124px;resize:vertical}#market-form .field input:focus-visible,#market-form .field textarea:focus-visible{outline:3px solid #d4af37;outline-offset:2px}
+#market-form .market-fields>.field{min-width:0}#market-form .field{margin-bottom:20px}.market-guide-tools{margin:18px 0 22px}.market-guide-tools .mlk-action{min-height:48px}.market-help{margin-bottom:76px}.mf-contact{padding:10px 20px;border-top:1px solid #d8ddc8;font-size:.95rem;background:#fffdf4}.mf-sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.mf-primary{background:#1e3d1e!important;color:#fff!important}.mf-choices .mf-btn{width:100%}.mlk-coach[hidden]{display:none!important}.site-header .nav-toggle:focus-visible{outline:3px solid #fff;outline-offset:3px}.site-header .main-nav.open{max-width:calc(100vw - 24px)}@media(max-width:600px){.market-fields{grid-template-columns:1fr}.mf-form{flex-wrap:wrap}.mf-form input{flex:1 1 60%}.mf-form button{flex:0 0 auto}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mf-btn,.mf-launcher,.mlk-action{transition:none!important}}
+</style><style>
+/* Guide positioning: shared header measurement, clear gap above and below. */
+#market-coach{top:var(--market-coach-top,100px);max-height:min(45vh,calc(100dvh - var(--market-coach-top,100px) - 100px));overflow:auto;scrollbar-width:thin}
+html.market-guiding{scroll-padding-top:var(--market-guide-offset,240px)}
+#market-form .mlk-highlight{scroll-margin-top:0}
+#market-coach-next:disabled{opacity:.55;cursor:not-allowed}
+@media(max-height:440px){#market-coach{position:relative;top:auto;max-height:none;overflow:visible}html.market-guiding{scroll-padding-top:var(--market-coach-top,100px)}}
+</style><link rel="canonical" href="https://750-jahre-melkendorf.de/markt.html"><link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="assets/rc1.css"><script src="assets/rc1-config.js?v=6"></script><link rel="stylesheet" href="assets/rc2.css?v=3"><link rel="stylesheet" href="assets/rc3.css?v=5"></head><body data-rc1-subpage="true"><header class="site-header">
+<div class="container nav-wrap">
+<a aria-label="Startseite 750 Jahre Melkendorf" class="brand" href="index.html#start">
+<span class="brand-kicker">750 Jahre</span>
+<strong>Melkendorf</strong>
+</a>
+<button aria-controls="main-nav" aria-expanded="false" class="nav-toggle" type="button"><span class="rc2-menu-icon" aria-hidden="true"></span> Menü</button>
+<nav aria-label="Hauptnavigation" class="main-nav rc2-nav rc1-nav" id="main-nav"><a href="index.html#start" class="rc2-home-link">Startseite</a><a href="index.html#aktuelles">Aktuelles</a><details class="mlk-nav"><summary>Programm</summary><div class="mlk-menu "><a href="index.html#programm">Programmübersicht</a><a href="index.html?open=program0#programm">Freitag · 04. Juni</a><a href="index.html?open=program1#programm">Samstag · 05. Juni</a><a href="index.html?open=program2#programm">Sonntag · 06. Juni</a></div></details><a href="index.html#geschichte">Geschichte</a><details class="mlk-nav"><summary>Besucherinfos</summary><div class="mlk-menu "><a href="index.html?open=travel#besucherinfos">Anreise &amp; Parken</a><span aria-disabled="true">Lageplan – folgt</span><span aria-disabled="true">Essen &amp; Getränke – Karte folgt</span><a href="index.html?open=faq#besucherinfos">Häufige Fragen</a></div></details><details class="mlk-nav"><summary>Vereine</summary><div class="mlk-menu mlk-club-menu"><a href="index.html#vereine">Alle Vereine</a><a href="verein-feuerwehr.html"><img class="mlk-nav-logo" src="assets/nav-feuerwehr.webp" width="36" height="36" alt="">Freiwillige Feuerwehr Melkendorf</a><a href="verein-ogv.html"><img class="mlk-nav-logo" src="assets/nav-ogv.webp" width="36" height="36" alt="">Obst- und Gartenbauverein Melkendorf</a><a href="verein-sc.html"><img class="mlk-nav-logo" src="assets/nav-sc.webp" width="36" height="36" alt="">SC Melkendorf e. V.</a><a href="verein-vdk.html"><img class="mlk-nav-logo" src="assets/nav-vdk.webp" width="36" height="36" alt="">VdK-Ortsverband Melkendorf</a><a href="verein-liedertafel.html"><img class="mlk-nav-logo" src="assets/nav-liedertafel.webp" width="36" height="36" alt="">Liedertafel Melkendorf</a><a href="verein-soli.html"><img class="mlk-nav-logo" src="assets/nav-soli.webp" width="36" height="36" alt="">Radfahrverein Solidarität Melkendorf e. V.</a></div></details><details class="mlk-nav"><summary>Dorfkalender</summary><div class="mlk-menu mlk-calendar-menu"><a href="index.html#dorfkalender">Alle Termine im Dorfkalender</a><a href="verein-feuerwehr.html?open=calendar#jubilaeum"><img class="mlk-nav-logo" src="assets/nav-feuerwehr.webp" width="36" height="36" alt="">Freiwillige Feuerwehr Melkendorf</a><a href="verein-ogv.html?open=calendar#jubilaeum"><img class="mlk-nav-logo" src="assets/nav-ogv.webp" width="36" height="36" alt="">Obst- und Gartenbauverein Melkendorf</a><a href="verein-sc.html?open=calendar#jubilaeum"><img class="mlk-nav-logo" src="assets/nav-sc.webp" width="36" height="36" alt="">SC Melkendorf e. V.</a><a href="verein-vdk.html?open=calendar#jubilaeum"><img class="mlk-nav-logo" src="assets/nav-vdk.webp" width="36" height="36" alt="">VdK-Ortsverband Melkendorf</a><a href="verein-liedertafel.html?open=calendar#jubilaeum"><img class="mlk-nav-logo" src="assets/nav-liedertafel.webp" width="36" height="36" alt="">Liedertafel Melkendorf</a><a href="verein-soli.html?open=calendar#jubilaeum"><img class="mlk-nav-logo" src="assets/nav-soli.webp" width="36" height="36" alt="">Radfahrverein Solidarität Melkendorf e. V.</a></div></details><details class="mlk-nav"><summary>Mitmachen</summary><div class="mlk-menu "><a href="dorfarchiv.html">Dorfarchiv</a><a href="markt.html">Marktinteresse</a><a href="helfer.html">Helferanmeldung</a></div></details><a href="index.html#kontakt" class="nav-cta">Kontakt</a><div class="rc1-nav-legal"><a href="connect.html">Melkendorf Connect</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div></nav>
+</div>
+</header>
+
+
+<main id="top" tabindex="-1"><section class="hero"><div class="container"><a class="back" href="index.html">← Zurück zur Startseite</a></div><div class="container hero-grid"><div><p class="eyebrow">Jubiläumsmarkt · 750 Jahre Melkendorf</p><h1>Mit Ihrem Angebot mittendrin.</h1><p class="lead">Ob regionales Handwerk, kreative Produkte oder kulinarische Spezialitäten: Machen Sie den Jubiläumsmarkt mit Ihrem Angebot vielfältig. Bekunden Sie unverbindlich Ihr Interesse an einem Marktstand.</p><div class="cta"><a class="btn" href="#einreichen">Interesse bekunden</a><span>Fragen? <a href="#hilfe">So erreichen Sie uns</a></span></div></div><aside class="card" aria-labelledby="howh"><h2 id="howh" style="font-size:1.5rem">So einfach geht’s</h2><ol class="how"><li><b>1</b><div><strong>Ihr Angebot beschreiben</strong><span>Was möchten Sie anbieten? Wie stellen Sie sich Ihren Stand vor?</span></div></li><li><b>2</b><div><strong>Kontakt und Unterlagen ergänzen</strong><span>Kontaktdaten angeben; PDF-Unterlagen bei Bedarf per E-Mail nachreichen.</span></div></li><li><b>3</b><div><strong>Interesse bekunden</strong><span>Wir prüfen Ihre Anfrage und melden uns persönlich zurück.</span></div></li></ol></aside></div><div class="container"><p class="market-hero-note">Ihre Interessenbekundung ist unverbindlich. Sie erhalten dadurch noch keine Zusage für einen Standplatz.</p></div></section><svg aria-hidden="true" class="wave" preserveaspectratio="none" viewbox="0 0 1440 34"><path d="M0 0H1440V10Q1200 34 960 14T480 17T0 12Z" fill="#315a2b"/><path d="M0 12Q240 34 480 17T960 14T1440 10" fill="none" stroke="#d4af37" stroke-width="2"/></svg>
+
+<section class="section"><div class="container"><div class="card form-card" id="einreichen"><p class="eyebrow">Marktinteresse</p><h2>Interesse an einem Marktstand bekunden</h2><p class="sub">Bitte füllen Sie nur die mit * markierten Angaben aus. Alles andere ist freiwillig. Ihre Eingaben bleiben bei einem Fehler erhalten, solange diese Seite geöffnet bleibt. Beim Neuladen oder Schließen gehen sie verloren.</p><ol class="progress" aria-label="Formularbereiche"><li>1 Angebot</li><li>2 Kontakt</li><li>3 Absenden</li></ol><div class="mlk-tools market-guide-tools"><button type="button" class="mlk-action primary" id="market-guide-open" aria-haspopup="dialog" aria-controls="market-guide-dialog" aria-expanded="false">Anleitung zum Marktinteresse</button></div><div class="mlk-coach" id="market-coach" hidden aria-live="polite" tabindex="-1"><strong id="market-coach-title"></strong><p id="market-coach-text"></p><div class="mlk-tools"><button type="button" id="market-coach-back" class="mlk-action">Zurück</button><button type="button" id="market-coach-next" class="mlk-action primary">Weiter</button><button type="button" id="market-coach-stop" class="mlk-action">Anleitung beenden</button></div></div><form id="market-form" data-mlk-form="markt" method="post" novalidate><div id="market-errors" role="alert" tabindex="-1" class="market-error" hidden><strong>Bitte prüfen Sie Ihre Angaben.</strong><ul></ul></div><fieldset><legend><span class="stepno" aria-hidden="true">1</span>Ihr Warenangebot und Stand</legend><div class="field"><label class="lbl" for="warenangebot">Welche Waren möchten Sie anbieten? *</label><textarea id="warenangebot" name="warenangebot" maxlength="2500" rows="4" required></textarea></div><div class="field"><label class="lbl" for="standbeschreibung">Beschreibung Ihres geplanten Standes *</label><textarea id="standbeschreibung" name="standbeschreibung" maxlength="2500" rows="4" required></textarea></div><div class="field market-upload" id="angebot_pdf"><strong>Angebot / Unterlagen (freiwillig)</strong><p>PDF-Unterlagen können Sie per E-Mail an <a href="mailto:info@melkendorf-feiert.de">info@melkendorf-feiert.de</a> nachreichen. Ein Datei-Upload ist derzeit nicht verfügbar.</p></div></fieldset><fieldset><legend><span class="stepno" aria-hidden="true">2</span>Ihre Kontaktdaten</legend><div class="field"><label class="lbl" for="name">Vor- und Nachname *</label><input type="text" id="name" name="name" autocomplete="name" maxlength="120" required></div><div class="field"><label class="lbl" for="unternehmen_organisation">Unternehmen / Organisation <span class="opt">(freiwillig)</span></label><input type="text" id="unternehmen_organisation" name="unternehmen_organisation" autocomplete="organization" maxlength="160"></div><div class="market-fields"><div class="field"><label class="lbl" for="email">E-Mail-Adresse *</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div><div class="field"><label class="lbl" for="telefonnummer">Telefonnummer *</label><input id="telefonnummer" name="telefonnummer" type="tel" autocomplete="tel" maxlength="40" required></div></div></fieldset><fieldset><legend><span class="stepno" aria-hidden="true">3</span>Angaben prüfen und absenden</legend><div class="field"><label for="bemerkungen" class="lbl">Weitere Bemerkungen <span class="opt">(freiwillig)</span></label><textarea id="bemerkungen" name="bemerkungen" maxlength="2500" rows="3"></textarea></div><div class="legal"><p>Ihre Angaben werden ausschließlich für die Bearbeitung und organisatorische Abstimmung Ihrer Interessenbekundung verwendet. Details finden Sie in der <a href="datenschutz.html#helfer">Datenschutzerklärung</a>.</p><label class="check"><input type="checkbox" id="privacy" name="datenschutz" value="ja" required><span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> zur Kenntnis genommen. *</span></label></div><div class="market-trap" aria-hidden="true"><label for="_gotcha">Bitte leer lassen</label><input id="_gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div><div id="market-turnstile"></div><div class="send"><button class="btn" type="submit" id="market-submit" disabled>Interesse bekunden</button><span id="market-status" class="status" role="status" aria-live="polite">Online-Versand derzeit nicht verfügbar.</span></div><p class="hint">Alternativ erreichen Sie uns per E-Mail: <a href="mailto:info@melkendorf-feiert.de">info@melkendorf-feiert.de</a>.</p></fieldset></form><div id="market-result" tabindex="-1" role="status" hidden></div></div><section class="card market-help" id="hilfe"><h2>Fragen zum Marktinteresse?</h2><p>Wenn Sie weitere Informationen benötigen, schreiben Sie uns an <a href="mailto:info@melkendorf-feiert.de">info@melkendorf-feiert.de</a>.</p><button class="btn btn-2" type="button" id="market-faq-inline" aria-haspopup="dialog" aria-controls="market-faq-dialog" aria-expanded="false">Weitere Fragen</button></section></div></section></main><footer class="site-footer">
+<div class="container footer-grid"><div><strong>750 Jahre Melkendorf</strong><p>Drei Tage. Ein Dorf. Unzählige Erinnerungen.</p></div><div><a href="connect.html">Melkendorf Connect</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a aria-label="Instagram öffnen" class="footer-app-icon" href="https://www.instagram.com/melkendorffeiert/" rel="noopener noreferrer" target="_blank" title="Instagram"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm10.25 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"></path></svg></a><a aria-label="Facebook öffnen" class="footer-app-icon" href="https://www.facebook.com/share/1CT2fnmQJu/" rel="noopener noreferrer" target="_blank" title="Facebook"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M13.5 22v-8h2.75l.41-3H13.5V9.08c0-.87.24-1.46 1.58-1.46H16.8V4.94a22.7 22.7 0 0 0-2.46-.13c-2.43 0-4.09 1.48-4.09 4.2V11H7.5v3h2.75v8h3.25Z"></path></svg></a></div></div>
+</footer><dialog id="market-guide-dialog" class="mlk-dialog" aria-labelledby="market-guide-title"><header class="mlk-dhead"><h2 id="market-guide-title">Unterstützung · Marktinteresse</h2><button type="button" data-close aria-label="Schließen">×</button></header><div class="mlk-dbody"><p>Wie möchten Sie die Anleitung erhalten?</p><div class="mlk-guide"><button type="button" class="mlk-action" disabled>Erklärvideo – folgt</button><a class="mlk-action" href="data:text/plain;charset=utf-8,Anleitung%20zur%20Interessenbekundung%20%C2%B7%20750%20Jahre%20Melkendorf%0A%0A1.%20Angebot%3A%20Beschreiben%20Sie%20die%20Waren%2C%20die%20Sie%20anbieten%20m%C3%B6chten%2C%20sowie%20Ihren%20geplanten%20Stand.%0A2.%20Unterlagen%20%28freiwillig%29%3A%20PDF-Unterlagen%20k%C3%B6nnen%20Sie%20per%20E-Mail%20an%20info%40melkendorf-feiert.de%20nachreichen.%0A3.%20Kontakt%3A%20Geben%20Sie%20Ihren%20Vor-%20und%20Nachnamen%2C%20Ihre%20E-Mail-Adresse%20und%20Telefonnummer%20an.%20Unternehmen%2FOrganisation%20ist%20freiwillig.%0A4.%20Pr%C3%BCfen%3A%20Erg%C3%A4nzen%20Sie%20bei%20Bedarf%20Bemerkungen%20und%20lesen%20Sie%20die%20Datenschutzerkl%C3%A4rung.%20Best%C3%A4tigen%20Sie%20deren%20Kenntnisnahme.%0A5.%20Absenden%3A%20Nutzen%20Sie%20die%20Freischaltung%2C%20sobald%20das%20Formular%20erreichbar%20ist.%20Ihre%20Interessenbekundung%20ist%20unverbindlich%20und%20keine%20Standplatzzusage.%0A%0AFragen%3F%20info%40melkendorf-feiert.de%0A" download="Anleitung-Marktinteresse.txt">Textanleitung herunterladen</a><button type="button" class="mlk-action primary" id="market-coach-start">Schritt für Schritt begleiten</button></div></div></dialog>
+<button type="button" id="market-faq-open" class="mf-launcher" aria-haspopup="dialog" aria-controls="market-faq-dialog" aria-expanded="false">Weitere Fragen</button><dialog class="mf-panel" id="market-faq-dialog" aria-labelledby="market-faq-title"><header class="mf-head"><h2 class="mf-title" id="market-faq-title" tabindex="-1">Fragen zum Marktinteresse</h2><button type="button" class="mf-close" data-close aria-label="Schließen">×</button></header><div class="mf-scroll"><p class="mf-note">Noch Fragen? Wählen Sie ein Thema oder suchen Sie nach einer passenden Antwort.</p><div class="mf-topics" id="market-faq-topics"><button type="button" class="mf-btn" data-topic="Interesse">Interesse &amp; Stand</button><button type="button" class="mf-btn" data-topic="PDF">PDF &amp; Unterlagen</button><button type="button" class="mf-btn" data-topic="Kontakt">Kontakt &amp; Ablauf</button><button type="button" class="mf-btn" data-topic="Alle">Alle Fragen</button></div><form class="mf-form" id="market-faq-search" role="search"><label class="mf-sr" for="market-faq-query">Ihre Frage</label><input id="market-faq-query" type="search" maxlength="200" placeholder="Frage eingeben" autocomplete="off"><button type="submit" class="mf-btn mf-primary">Suchen</button></form><div class="mf-output" id="market-faq-output" aria-live="polite"><p>Wählen Sie ein Thema oder geben Sie eine Frage ein.</p></div></div><div class="mf-contact">Weitere Fragen? <a href="mailto:info@melkendorf-feiert.de">info@melkendorf-feiert.de</a> oder <a href="index.html#kontakt">Kontaktformular</a></div></dialog><script>(()=>{'use strict';const f=document.querySelector('#market-form'),button=document.querySelector('#market-submit'),msg=document.querySelector('#market-status'),summary=document.querySelector('#market-errors');const cfg=window.MLK_CONFIG;let busy=false,widget=null,loading=false;const fields=[...f.querySelectorAll('textarea,input[required]')];function validate(){const errors=[];for(const x of fields){const invalid=x.required&&x.type!=='checkbox'&&!x.value.trim()||!x.validity.valid;x.setAttribute('aria-invalid',String(invalid));if(invalid)errors.push(x);}summary.hidden=!errors.length;summary.querySelector('ul').replaceChildren(...errors.map(x=>{const li=document.createElement('li');li.textContent=(x.labels?.[0]?.textContent||x.name)+': '+(x.validationMessage||'Bitte ausfüllen.');return li;}));if(errors.length)errors[0].focus();return !errors.length;}f.addEventListener('input',e=>{if(e.target.validity?.valid)e.target.removeAttribute('aria-invalid');});button.disabled=!cfg.marketEnabled;button.type=cfg.marketEnabled?'submit':'button';function init(){if(!cfg.marketEnabled||loading||widget!==null)return;loading=true;const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.onload=()=>{try{widget=turnstile.render('#market-turnstile',{sitekey:cfg.marketSitekey});}catch{msg.textContent='Sicherheitsprüfung nicht verfügbar.';}};s.onerror=()=>{loading=false;msg.textContent='Sicherheitsprüfung nicht verfügbar.';};document.head.append(s);}f.addEventListener('focusin',init);f.addEventListener('submit',async e=>{e.preventDefault();if(!cfg.marketEnabled||busy)return;if(!validate())return;if(f.elements._gotcha.value)return;const token=widget!==null&&window.turnstile?.getResponse(widget);if(!token){init();msg.textContent='Bitte bestätigen Sie die Sicherheitsprüfung.';return;}busy=true;button.disabled=true;const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);try{const data=new FormData(f);data.set('cf-turnstile-response',token);const res=await fetch(cfg.marketEndpoint,{method:'POST',body:data,headers:{Accept:'application/json'},signal:controller.signal});if(!res.ok)throw Error();msg.textContent='Ihre Interessenbekundung wurde übermittelt.';f.reset();}catch{msg.textContent='Übermittlung nicht bestätigt. Bitte prüfen Sie den Eingang, bevor Sie erneut senden.';}finally{clearTimeout(timer);busy=false;button.disabled=false;window.turnstile?.reset(widget);}});})();</script><script>(()=>{'use strict';const $=id=>document.getElementById(id);const guide=$('market-guide-dialog'),faq=$('market-faq-dialog'),launcher=$('market-faq-open'),guideBtn=$('market-guide-open');let opener=new WeakMap(),guideOffered=false;function show(d,b){if(d.open)return;opener.set(d,b);d.showModal();if(d===guide){guideOffered=true;guideBtn.setAttribute('aria-expanded','true');}if(d===faq){launcher.setAttribute('aria-expanded','true');$('market-faq-inline').setAttribute('aria-expanded','true');$('market-faq-title').focus();}}for(const d of [guide,faq]){d.querySelector('[data-close]').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});d.addEventListener('close',()=>{if(d===guide)guideBtn.setAttribute('aria-expanded','false');if(d===faq){launcher.setAttribute('aria-expanded','false');$('market-faq-inline').setAttribute('aria-expanded','false');}const b=opener.get(d);if(b&&b.isConnected)b.focus({preventScroll:true});});}guideBtn.addEventListener('click',()=>show(guide,guideBtn));
+// Offer the guide once per page visit, only as the visitor reaches the form start.
+const entry=$('einreichen'),entryTitle=entry.querySelector('h2'),entryForm=$('market-form');
+function offerGuide(){
+ if(guideOffered||guide.open||faq.open||document.querySelector("dialog[open]")||window.scrollY<=0)return;
+ if(entryForm.contains(document.activeElement)){guideOffered=true;return;}
+ const top=document.querySelector('.site-header').getBoundingClientRect().bottom;
+ const start=entryTitle.getBoundingClientRect(),end=guideBtn.getBoundingClientRect();
+ const limit=top+(window.innerHeight-top)*0.82;
+ if(start.top<=limit&&end.bottom>top+12)show(guide,guideBtn);
+}
+window.addEventListener('scroll',offerGuide,{passive:true});
+entryForm.addEventListener('focusin',()=>{guideOffered=true;});
+window.addEventListener('pageshow',e=>{if(e.persisted&&!guide.open&&!$('market-coach').hidden){guideOffered=true;}else if(e.persisted&&!guide.open){guideOffered=false;}});
+launcher.addEventListener('click',()=>show(faq,launcher));$('market-faq-inline').addEventListener('click',e=>show(faq,e.currentTarget));
+const steps=[
+ {title:'Ihr Warenangebot',note:'Füllen Sie beide markierten Pflichtfelder aus: Ihr Warenangebot und die Beschreibung Ihres geplanten Standes.',ids:['warenangebot','standbeschreibung']},
+ {title:'Unterlagen (freiwillig)',note:'PDF-Unterlagen können Sie per E-Mail nachreichen. Sie können direkt fortfahren.',ids:['angebot_pdf']},
+ {title:'Kontaktdaten',note:'Füllen Sie alle drei markierten Pflichtfelder aus: Name, E-Mail-Adresse und Telefonnummer. Das Unternehmen ist freiwillig.',ids:['name','unternehmen_organisation','email','telefonnummer']},
+ {title:'Angaben prüfen',note:'Ergänzen Sie bei Bedarf Bemerkungen und nehmen Sie die Datenschutzerklärung zur Kenntnis.',ids:['bemerkungen','privacy']},
+ {title:'Einreichung kontrollieren',note:'Prüfen Sie abschließend alle Angaben. Die Anleitung sendet keine Daten ab.',ids:['market-submit']}
+];
+let step=0,highlighted=[],manualStep=null,autoAllowed=true;const coach=$('market-coach'),form=$('market-form'),next=$('market-coach-next'),header=document.querySelector('.site-header'),root=document.documentElement;
+const gap=16;
+function metrics(){const h=Math.ceil(header.getBoundingClientRect().height),c=coach.hidden||getComputedStyle(coach).position!=='sticky'?0:Math.ceil(coach.getBoundingClientRect().height);root.style.setProperty('--market-coach-top',(h+gap)+'px');root.style.setProperty('--market-guide-offset',(h+c+2*gap)+'px');}
+if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(metrics);ro.observe(header);ro.observe(coach);}
+window.addEventListener('resize',metrics);metrics();
+function filled(id){const el=$(id);return el.type==='checkbox'?el.checked:el.value.trim()!==''&&el.validity.valid;}
+function ready(){switch(step){case 0:return filled('warenangebot')&&filled('standbeschreibung');case 1:return true;case 2:return ['name','email','telefonnummer'].every(filled);case 3:return filled('privacy');default:return true;}}
+function sync(){next.disabled=!ready();next.textContent=step===4?'Anleitung abschließen':!ready()?'Weiter (nach Eingabe)':'Weiter';}
+function target(){if(step===0)return $(steps[step].ids.find(id=>!filled(id))||'warenangebot');if(step===2)return $(['name','email','telefonnummer'].find(id=>!filled(id))||'name');return $(steps[step].ids[0]);}
+function clearHighlights(){for(const el of highlighted)el.classList.remove('mlk-highlight');highlighted=[];}
+function draw(){clearHighlights();const current=steps[step],control=target();$('market-coach-title').textContent='Schritt '+(step+1)+' von '+steps.length+' – '+current.title;$('market-coach-text').textContent=current.note;$('market-coach-back').disabled=step===0;sync();const markedIds=step===0?['warenangebot','standbeschreibung']:step===2?['name','email','telefonnummer']:step===3?['privacy']:current.ids;for(const id of markedIds){const el=$(id),wrap=el.closest('.field,.legal,.send')||el;wrap.classList.add('mlk-highlight');highlighted.push(wrap);}const anchor=control.closest('.field,.legal,.send')||control;metrics();const offset=parseFloat(root.style.getPropertyValue('--market-guide-offset'))||180;const y=window.scrollY+anchor.getBoundingClientRect().top-offset;window.scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(!control.disabled)control.focus({preventScroll:true});else coach.focus({preventScroll:true});}
+function stop(){clearHighlights();coach.hidden=true;root.classList.remove('market-guiding');metrics();guideBtn.focus({preventScroll:true});}
+function advance(expected=step){if(coach.hidden||expected!==step||!ready())return;if(step===steps.length-1)stop();else{step++;draw();}}
+$('market-coach-start').addEventListener('click',()=>{guide.close();step=0;autoAllowed=true;coach.hidden=false;root.classList.add('market-guiding');requestAnimationFrame(draw);});
+$('market-coach-back').addEventListener('click',()=>{if(step>0){step--;autoAllowed=false;draw();}});
+next.addEventListener('pointerdown',()=>{manualStep=step;});window.addEventListener('pointerup',()=>setTimeout(()=>{manualStep=null;},0));next.addEventListener('pointercancel',()=>{manualStep=null;});next.addEventListener('click',()=>{const expected=manualStep??step;manualStep=null;autoAllowed=true;advance(expected);});$('market-coach-stop').addEventListener('click',stop);
+form.addEventListener('input',()=>{if(!coach.hidden)sync();});
+form.addEventListener('change',e=>{if(coach.hidden)return;sync();if(step!==1&&step!==4&&steps[step].ids.includes(e.target.id)&&e.target.id!=='bemerkungen'&&ready()&&autoAllowed&&manualStep===null)advance(step);});
+
+const questions=[["Interesse", "Ist meine Interessenbekundung verbindlich?", "Nein. Eine Interessenbekundung ist noch keine Zusage für einen Standplatz."], ["Interesse", "Wie beschreibe ich meinen Stand?", "Beschreiben Sie Ihr Warenangebot und wie Sie sich Ihren Stand vorstellen. Weitere Einzelheiten werden bei der Rückmeldung abgestimmt."], ["Interesse", "Gibt es bereits Standgebühren oder feste Standgrößen?", "Diese Angaben stehen noch nicht fest. Der Festausschuss meldet sich zur weiteren Abstimmung."], ["PDF", "Kann ich PDF-Unterlagen nachreichen?", "Ja, freiwillig per E-Mail. Ein Online-Dateiupload ist derzeit nicht verfügbar."], ["PDF", "Wie reiche ich Unterlagen nach?", "Senden Sie PDF-Unterlagen bei Bedarf an info@melkendorf-feiert.de. Bitte übermitteln Sie keine unnötigen personenbezogenen Daten."], ["Kontakt", "Was passiert nach meiner Anfrage?", "Der Festausschuss prüft die Angaben und meldet sich persönlich zurück."], ["Kontakt", "Wo kann ich nachfragen?", "Schreiben Sie an info@melkendorf-feiert.de oder nutzen Sie das Kontaktformular."]];const output=$('market-faq-output'),query=$('market-faq-query');let current=questions;const make=(tag,text,cls)=>{const a=document.createElement(tag);a.textContent=text;if(cls)a.className=cls;return a;};function choices(items){current=items;output.replaceChildren();if(!items.length){output.append(make('p','Keine passende Antwort gefunden. Schreiben Sie uns gerne per E-Mail.'));return;}const list=make('div','','mf-choices');for(const i of items){const b=make('button',i[1],'mf-btn');b.type='button';b.addEventListener('click',()=>answer(i));list.append(b);}output.append(list);}function answer(i){const back=make('button','← Zurück zur Fragenliste','mf-btn');back.type='button';back.addEventListener('click',()=>{choices(current);output.querySelector('button')?.focus();});const card=make('div','','mf-answer');card.append(make('h3',i[1]),make('p',i[2]));output.replaceChildren(back,card);back.focus();}for(const b of $('market-faq-topics').querySelectorAll('button'))b.addEventListener('click',()=>choices(b.dataset.topic==='Alle'?questions:questions.filter(i=>i[0]===b.dataset.topic)));function search(){const tokens=query.value.toLocaleLowerCase('de-DE').trim().split(/\s+/).filter(w=>w.length>2);if(!tokens.length){choices(questions);return;}choices(questions.map(i=>[i,tokens.reduce((n,w)=>n+Number(i.join(' ').toLocaleLowerCase('de-DE').includes(w)),0)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]));}$('market-faq-search').addEventListener('submit',e=>{e.preventDefault();search();});query.addEventListener('input',search);})();</script><script src="assets/rc1-ui.js?v=3"></script></body></html>

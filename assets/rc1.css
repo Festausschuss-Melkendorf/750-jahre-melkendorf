@@ -1,0 +1,31 @@
+/* Shared visual contract, based on the accepted green/gold/cream palette. */
+:root{--rc1-header:80px;--rc1-gold:#d4af37;--rc1-dark-gold:#765a09;scroll-padding-top:calc(var(--rc1-header) + 20px)}
+body[data-rc1-subpage] .site-header .nav-wrap{position:relative;display:flex;align-items:center;justify-content:space-between}
+body[data-rc1-subpage] .site-header .nav-toggle{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;background:var(--rc1-gold);color:#1e3d1e;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:800;cursor:pointer}
+body[data-rc1-subpage] .site-header .rc1-nav{position:absolute!important;display:none!important;inset:auto 0 auto auto!important;top:calc(100% + 8px)!important;width:min(340px,calc(100vw - 32px))!important;max-height:calc(100dvh - var(--rc1-header) - 24px);overflow:auto;overscroll-behavior:contain;background:#1e3d1e!important;color:#fff!important;padding:12px!important;border:1px solid #d4af37;border-radius:16px;box-shadow:0 12px 30px #152b2055;z-index:1000}
+body[data-rc1-subpage] .site-header .rc1-nav.open{display:flex!important;flex-direction:column;align-items:stretch;gap:3px!important}
+body[data-rc1-subpage] .rc1-nav a{color:white!important;display:block;padding:9px 14px;min-height:44px;border-radius:9px;white-space:normal!important;text-align:left;background:transparent!important;text-decoration:none}
+body[data-rc1-subpage] .rc1-nav a:is(:hover,:focus-visible){color:#e8c261!important;background:#34532d!important}
+.rc1-nav-legal{border-top:1px solid #d4af3770;padding-top:5px;margin-top:5px}
+.site-footer a:is(:hover,:focus-visible),.site-header a:is(:hover,:focus-visible),.hero a.back:is(:hover,:focus-visible),.legal-hero a.breadcrumb:is(:hover,:focus-visible){color:#e8c261!important}
+.hero a.back,.legal-hero a.breadcrumb{color:white}
+main a:not(.btn):not([class*="button"]):is(:hover,:focus-visible){color:var(--rc1-dark-gold)}
+.hero a.back:is(:hover,:focus-visible),.legal-hero a.breadcrumb:is(:hover,:focus-visible){color:#e8c261!important}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b88916;outline-offset:3px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .btn:not(:disabled),.mlk-action:not(:disabled),.nav-toggle,.helper-area-card,.area-card,.program-card,.day-card,.news-card,.visitor-card,.club-card,.info-card,.helper-select-trigger{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease}
+ .btn:not(:disabled):hover,.mlk-action:not(:disabled):hover,.nav-toggle:hover,.helper-area-card:hover,.area-card:hover,.program-card:hover,.day-card:hover,.news-card:hover,.visitor-card:hover,.club-card:hover,.info-card:hover,.helper-select-trigger:hover{transform:translateY(-3px);box-shadow:0 9px 20px #1e3d1e23}
+}
+.mlk-highlight,fieldset[id],main [id]{scroll-margin-top:calc(var(--rc1-header) + 22px)}
+.mlk-coach{scroll-margin-top:calc(var(--rc1-header) + 18px)}
+body[data-rc1-subpage] .section:last-child{padding-bottom:max(48px,4vw)}
+.rc1-faq-box{max-width: min(1200px,calc(100% - 32px));margin:24px auto 80px;padding:24px;border:1px solid #d5dacb;background:#fffdf7;border-radius:18px;color:#1e3d1e}
+.rc1-faq-box h2{margin:0 0 10px;font:700 1.65rem Georgia,serif}.rc1-faq-box button{min-height:44px}
+dialog.rc1-faq{width:min(620px,calc(100% - 28px));max-height:85dvh;padding:0;border:0;border-radius:20px;background:#fffdf7;color:#1e3d1e;box-shadow:0 20px 70px #122a2477}
+dialog.rc1-faq::backdrop{background:#10231788}dialog.rc1-faq header{display:flex;align-items:center;justify-content:space-between;background:#1e3d1e;color:white;border-bottom:3px solid #d4af37;padding:16px 20px}
+dialog.rc1-faq header h2{margin:0;font:700 1.55rem Georgia,serif;color:white}dialog.rc1-faq header button{border:0;border-radius:100%;width:44px;height:44px;background:white;color:#1e3d1e;font-size:1.5rem;cursor:pointer}
+.rc1-faq .rc1-faq-body{padding:20px;overflow:auto;max-height:60dvh}.rc1-faq details{border-bottom:1px solid #d5dacb;padding:12px 0}.rc1-faq input{width:100%;min-height:44px;padding:10px;border:1px solid #78846d;border-radius:12px;font:inherit}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .e62-news-card,.e04-action-card,.e04-info-card,.travel-location-card,.helper-areas li{transition:transform .18s ease,box-shadow .18s ease}
+ .e62-news-card:hover,.e04-action-card:hover,.e04-info-card:hover,.travel-location-card:hover,.helper-areas li:hover{transform:translateY(-3px);box-shadow:0 10px 24px #1e3d1e22}
+}
