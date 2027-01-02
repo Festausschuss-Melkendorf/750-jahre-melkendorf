@@ -12,7 +12,7 @@
 .site-header .rc2-nav .mlk-menu{background:#1e3d1e!important;border:1px solid #d4af37!important;border-radius:16px!important;padding:6px!important;box-shadow:0 12px 30px #152b2055;color:#fff;z-index:1000}
 .site-header .rc2-nav .mlk-menu a,.site-header .rc2-nav .mlk-menu>span{display:flex;align-items:center;gap:9px;color:#fff!important;padding:10px 12px!important;min-height:44px;border-radius:10px;white-space:normal!important;text-decoration:none;background:transparent!important;line-height:1.35}
 .site-header .rc2-nav .mlk-menu a:is(:hover,:focus-visible){background:#34532d!important;color:#e8c261!important;box-shadow:none}
-.site-header .rc2-nav .mlk-menu [aria-disabled=true]{opacity:.65}
+.site-header .rc2-nav .mlk-menu [data-disabled=true]{opacity:.65}
 .site-header .rc2-nav .mlk-nav-logo{height:36px;width:36px;flex:0 0 36px;object-fit:contain;background:#fff;border-radius:7px;padding:3px}
 .site-header .rc2-nav .rc1-nav-legal a{display:block;color:white}
 body:not([data-rc1-subpage]) .site-header .rc2-nav .rc2-home-link,body:not([data-rc1-subpage]) .site-header .rc2-nav .rc1-nav-legal{display:none}
