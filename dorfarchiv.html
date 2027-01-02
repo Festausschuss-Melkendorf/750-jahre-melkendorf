@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com 'sha256-UN9jqFp8Kg4eIUku5HIUkGA0w6so4wdsWbEAlqBMtr0=' 'sha256-spMaPHCJjTWB5zlACcIufZ5ynMDIYjec/LpveZE54Ek=' 'sha256-MkhcJH21XsprOtSAjhaR6Q4znf/F9VWu5CKneQJfwTQ=' 'sha256-PYfBqiCmWjQxpNemrRtQHwGGnTktdXrox/OhwJP2ues=' 'sha256-YXoEoIhXAqNDWIB/A/ocmHvU5+xURN78a4JPB+516fI=' 'sha256-w9bkdqRPRkdppZLB1a4DygxtyiI33bIqR/EOjJFIsbk=' 'sha256-OEXb375XhZGjjUiTuY9kPwTWrIF+LgKLSREtbYbKwYI=' 'sha256-Rj9Gp+b9/olWeQVVtuo/EkkyJ/nM9eUMbAANPuCUx7s='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src https://melkendorf-dorfarchiv-upload.crimson-art-bc11.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com 'sha256-uPVlefayBT0W4BItH+vqFD35jvHWz5lwDteI+7sLqAI=' 'sha256-spMaPHCJjTWB5zlACcIufZ5ynMDIYjec/LpveZE54Ek=' 'sha256-MkhcJH21XsprOtSAjhaR6Q4znf/F9VWu5CKneQJfwTQ=' 'sha256-PYfBqiCmWjQxpNemrRtQHwGGnTktdXrox/OhwJP2ues=' 'sha256-YXoEoIhXAqNDWIB/A/ocmHvU5+xURN78a4JPB+516fI=' 'sha256-w9bkdqRPRkdppZLB1a4DygxtyiI33bIqR/EOjJFIsbk=' 'sha256-OEXb375XhZGjjUiTuY9kPwTWrIF+LgKLSREtbYbKwYI=' 'sha256-Rj9Gp+b9/olWeQVVtuo/EkkyJ/nM9eUMbAANPuCUx7s='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src https://melkendorf-dorfarchiv-upload.crimson-art-bc11.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'none'; object-src 'none'">
 
 <title>Dorfarchiv | 750 Jahre Melkendorf</title>
 <meta name="description" content="Digitales Dorfarchiv zum Jubiläum 750 Jahre Melkendorf: historische Fotos, Dokumente und Erinnerungen.">
@@ -666,7 +666,7 @@ function metadataFor(r,pubTxt){
 }
 form.addEventListener('submit',async ev=>{
   ev.preventDefault();if(!window.MLK_CONFIG.archiveEnabled){$('status').textContent='Online-Einreichung noch nicht freigeschaltet.';return;}if(busy||locked)return;
-  const errs=validate();if(errs.length){if(errs.every(e=>e.k==='chal')){maybeStartChallenge(true);$('status').textContent='Bitte warten Sie auf die Sicherheitsprüfung.';$('chalState').focus();return;}showSummary(errs);return;}
+  const errs=validate();if(errs.length){if(errs.every(e=>e.k==='chal')){maybeStartChallenge(true);$('status').textContent='';$('chalState').focus();return;}showSummary(errs);return;}
   if(planParts().tooBig.length){$('status').textContent='Bitte entfernen Sie Dateien über 38 MiB.';return;}
   if(!retry){const selected=[...activeFiles()];retry={group:refId(),now:new Date(),files:selected,manifest:selected.map(x=>({ext:x.file.name.split('.').pop().toLowerCase(),size:x.file.size})),confirmed:[],receipts:[]};}
   const r=retry,pubTxt=!wantsPub()?'Nur interne Archivierung':prStatus()==='unklar'?'Nur interne Prüfung – Veröffentlichung gesperrt, Rechte ungeklärt':'Veröffentlichungswunsch – Freigabe erst nach Rechteprüfung';
